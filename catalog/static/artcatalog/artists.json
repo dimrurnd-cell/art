@@ -60,48 +60,8 @@
         }
       ],
       "order": 1,
-      "section": "art-salon"
-    },
-    {
-      "id": "tochka",
-      "name": "«Арт-Точка», Титоренко Анжелика",
-      "city": "Ростов-на-Дону",
-      "bio": "Член Союза Пастелистов России.\nХудожник-анималист, специализируюсь на пастельной живописи в стиле реализм.\nСоздаю детализированные портреты животных, передавая их характер и эмоции.\nПобедитель Международного конкурса «Золотая черепаха» 2023 г. в разделе «Живопись, портрет Животного». Рисуя работу, стараюсь передать самые теплые эмоции.\nИзучаю картины старых мастеров, копируя те, что откликаются в душе.\nАктивно изучаю и практикую портретный жанр, совершенствуя свою технику, стремясь к реализму. Пишу на заказ.",
-      "links": [
-        {
-          "label": "ВКонтакте",
-          "url": "https://vk.ru/titorenkoart"
-        }
-      ],
-      "avatar": "img/tochka/avatar.webp",
-      "works": [
-        {
-          "title": "Тигр Умиротворение",
-          "thumb": "img/tochka/work1-400.webp",
-          "medium": "img/tochka/work1-800.webp",
-          "full": "img/tochka/work1-1600.webp",
-          "w": 1772,
-          "h": 1406
-        },
-        {
-          "title": "ПортретВасилисы",
-          "thumb": "img/tochka/work2-400.webp",
-          "medium": "img/tochka/work2-800.webp",
-          "full": "img/tochka/work2-1600.webp",
-          "w": 1772,
-          "h": 2893
-        },
-        {
-          "title": "Белый тигр",
-          "thumb": "img/tochka/work4-400.webp",
-          "medium": "img/tochka/work4-800.webp",
-          "full": "img/tochka/work4-1600.webp",
-          "w": 1417,
-          "h": 1738
-        }
-      ],
-      "order": 2,
-      "section": "art-salon"
+      "section": "art-salon",
+      "stand": "А01"
     },
     {
       "id": "aristova",
@@ -149,130 +109,9 @@
           "h": 3480
         }
       ],
-      "order": 3,
-      "section": "art-salon"
-    },
-    {
-      "id": "purkua",
-      "name": "Арт студия «Пуркуа Па»",
-      "city": "Ростов-на-Дону",
-      "bio": "Порядка 30 лет мы работаем с векторной технической графикой. Второй год мы создаем многоцветные художественные эстампы в технике сериграфии. Наши работы созданы без использования градиентной заливки и растра (в том числе стохастического). Особенность технологии позволяет изготавливать эстампы, ценность которых подтверждена музеями и галереями.",
-      "links": [
-        {
-          "label": "Сайт",
-          "url": "https://fursenko.ru"
-        }
-      ],
-      "avatar": "img/purkua/avatar.webp",
-      "works": [
-        {
-          "title": "",
-          "thumb": "img/purkua/work2-400.webp",
-          "medium": "img/purkua/work2-800.webp",
-          "full": "img/purkua/work2-1600.webp",
-          "w": 2736,
-          "h": 3648
-        },
-        {
-          "title": "",
-          "thumb": "img/purkua/work3-400.webp",
-          "medium": "img/purkua/work3-800.webp",
-          "full": "img/purkua/work3-1600.webp",
-          "w": 2736,
-          "h": 3648
-        },
-        {
-          "title": "",
-          "thumb": "img/purkua/work4-400.webp",
-          "medium": "img/purkua/work4-800.webp",
-          "full": "img/purkua/work4-1600.webp",
-          "w": 2736,
-          "h": 3648
-        },
-        {
-          "title": "Маяк",
-          "thumb": "img/purkua/work5-400.webp",
-          "medium": "img/purkua/work5-800.webp",
-          "full": "img/purkua/work5-1600.webp",
-          "w": 10080,
-          "h": 12900
-        },
-        {
-          "title": "Натюрморт с магнолиями",
-          "thumb": "img/purkua/work6-400.webp",
-          "medium": "img/purkua/work6-800.webp",
-          "full": "img/purkua/work6-1600.webp",
-          "w": 11400,
-          "h": 8550
-        },
-        {
-          "title": "",
-          "thumb": "img/purkua/work7-400.webp",
-          "medium": "img/purkua/work7-800.webp",
-          "full": "img/purkua/work7-1600.webp",
-          "w": 2736,
-          "h": 3648
-        }
-      ],
-      "order": 4,
-      "section": "art-salon"
-    },
-    {
-      "id": "khudozhnika",
-      "name": "Арт школа-студия «Мастерская Художника»",
-      "city": "Ростов-на-Дону",
-      "bio": "ул. 18 линия, 8, 3 этаж, оф. 304\n\nАрт школа-студия «Мастерская художника» — это пространство, которое специализируется на проведении увлекательных мастер-классов по живописи и керамике для детей и взрослых, а также создании художественных авторских произведений и работ под заказ: от классической живописи до выразительных барельефов и муралов на стенах, которые становятся украшением интерьеров и фасадов городских зданий. Профессионализм художников студии гарантирует безупречный результат в каждом проекте.",
-      "links": [
-        {
-          "label": "Сайт",
-          "url": "https://masterskaya-hudozhnika.ru"
-        }
-      ],
-      "avatar": "img/khudozhnika/avatar.webp",
-      "works": [
-        {
-          "title": "",
-          "thumb": "img/khudozhnika/work1-400.webp",
-          "medium": "img/khudozhnika/work1-800.webp",
-          "full": "img/khudozhnika/work1-1600.webp",
-          "w": 1179,
-          "h": 1453
-        },
-        {
-          "title": "",
-          "thumb": "img/khudozhnika/work2-400.webp",
-          "medium": "img/khudozhnika/work2-800.webp",
-          "full": "img/khudozhnika/work2-1600.webp",
-          "w": 3024,
-          "h": 4032
-        },
-        {
-          "title": "",
-          "thumb": "img/khudozhnika/work3-400.webp",
-          "medium": "img/khudozhnika/work3-800.webp",
-          "full": "img/khudozhnika/work3-1600.webp",
-          "w": 946,
-          "h": 895
-        },
-        {
-          "title": "",
-          "thumb": "img/khudozhnika/work4-400.webp",
-          "medium": "img/khudozhnika/work4-800.webp",
-          "full": "img/khudozhnika/work4-1600.webp",
-          "w": 1040,
-          "h": 1463
-        },
-        {
-          "title": "",
-          "thumb": "img/khudozhnika/work5-400.webp",
-          "medium": "img/khudozhnika/work5-800.webp",
-          "full": "img/khudozhnika/work5-1600.webp",
-          "w": 636,
-          "h": 640
-        }
-      ],
-      "order": 5,
-      "section": "art-salon"
+      "order": 2,
+      "section": "art-salon",
+      "stand": "Е03"
     },
     {
       "id": "atmosfera",
@@ -320,8 +159,51 @@
           "h": 1600
         }
       ],
-      "order": 6,
-      "section": "art-salon"
+      "order": 3,
+      "section": "art-salon",
+      "stand": "З06"
+    },
+    {
+      "id": "tochka",
+      "name": "«Арт-Точка», Титоренко Анжелика",
+      "city": "Ростов-на-Дону",
+      "bio": "Член Союза Пастелистов России.\nХудожник-анималист, специализируюсь на пастельной живописи в стиле реализм.\nСоздаю детализированные портреты животных, передавая их характер и эмоции.\nПобедитель Международного конкурса «Золотая черепаха» 2023 г. в разделе «Живопись, портрет Животного». Рисуя работу, стараюсь передать самые теплые эмоции.\nИзучаю картины старых мастеров, копируя те, что откликаются в душе.\nАктивно изучаю и практикую портретный жанр, совершенствуя свою технику, стремясь к реализму. Пишу на заказ.",
+      "links": [
+        {
+          "label": "ВКонтакте",
+          "url": "https://vk.ru/titorenkoart"
+        }
+      ],
+      "avatar": "img/tochka/avatar.webp",
+      "works": [
+        {
+          "title": "Тигр Умиротворение",
+          "thumb": "img/tochka/work1-400.webp",
+          "medium": "img/tochka/work1-800.webp",
+          "full": "img/tochka/work1-1600.webp",
+          "w": 1772,
+          "h": 1406
+        },
+        {
+          "title": "ПортретВасилисы",
+          "thumb": "img/tochka/work2-400.webp",
+          "medium": "img/tochka/work2-800.webp",
+          "full": "img/tochka/work2-1600.webp",
+          "w": 1772,
+          "h": 2893
+        },
+        {
+          "title": "Белый тигр",
+          "thumb": "img/tochka/work4-400.webp",
+          "medium": "img/tochka/work4-800.webp",
+          "full": "img/tochka/work4-1600.webp",
+          "w": 1417,
+          "h": 1738
+        }
+      ],
+      "order": 4,
+      "section": "art-salon",
+      "stand": "М03"
     },
     {
       "id": "bazhanova",
@@ -364,8 +246,9 @@
           "h": 3784
         }
       ],
-      "order": 7,
-      "section": "art-salon"
+      "order": 5,
+      "section": "art-salon",
+      "stand": "О08"
     },
     {
       "id": "baranov",
@@ -408,8 +291,9 @@
           "h": 363
         }
       ],
-      "order": 8,
-      "section": "art-salon"
+      "order": 6,
+      "section": "art-salon",
+      "stand": "П03"
     },
     {
       "id": "bezruchko",
@@ -476,8 +360,9 @@
           "h": 204
         }
       ],
-      "order": 9,
-      "section": "art-salon"
+      "order": 7,
+      "section": "art-salon",
+      "stand": "Ж03"
     },
     {
       "id": "beloborodova",
@@ -518,18 +403,11 @@
           "full": "img/beloborodova/work4-1600.webp",
           "w": 1316,
           "h": 1920
-        },
-        {
-          "title": "Автора",
-          "thumb": "img/beloborodova/work5-400.webp",
-          "medium": "img/beloborodova/work5-800.webp",
-          "full": "img/beloborodova/work5-1600.webp",
-          "w": 960,
-          "h": 1280
         }
       ],
-      "order": 10,
-      "section": "art-salon"
+      "order": 8,
+      "section": "art-salon",
+      "stand": "периметр"
     },
     {
       "id": "belozerova",
@@ -577,8 +455,9 @@
           "h": 1600
         }
       ],
-      "order": 11,
-      "section": "art-salon"
+      "order": 9,
+      "section": "art-salon",
+      "stand": "В01"
     },
     {
       "id": "belousov",
@@ -618,13 +497,14 @@
           "h": 2445
         }
       ],
-      "order": 12,
-      "section": "art-salon"
+      "order": 10,
+      "section": "art-salon",
+      "stand": "А16"
     },
     {
       "id": "bender",
       "name": "Бендер Валерий Викторович",
-      "city": "Ростов-на-Дону",
+      "city": "Пермь",
       "bio": "Родился 24 июля 1969 года в уральском городке Лысьва. Профессиональное образование получил в Лысьвенском электромашиностроительном техникуме по специальности «Обработка металлов давлением». С 1995 года Валерий Бендер профессионально занимается лепкой, живописью, графикой. С 1998 года Валерий Бендер участвует в городских, региональных и международных художественных выставках. С 2015 года даёт уроки рисования в собственной художественной мастерской. Скульптурные, живописные и графические работы Валерия Бендера находятся в частных собраниях коллекционеров России, США, Канады, Германии, Финляндии, Италии, Израиля, Китая, Австралии и Новой Зеландии.\nЧлен ВТОО «Союз художников России».",
       "links": [],
       "avatar": "img/bender/avatar.webp",
@@ -662,65 +542,9 @@
           "h": 2471
         }
       ],
-      "order": 13,
-      "section": "art-salon"
-    },
-    {
-      "id": "tyurina",
-      "name": "Брыль Людмила Николаевна",
-      "city": "Ростов-на-Дону",
-      "bio": "Родилась в ГДР, папа был военный. С детских лет живу в Ростове-на-Дону. Никогда серьёзно не занималась рисованием. А живопись казалась олицетворением тайных знаний. В зрелом возрасте совершенно случайно попала на мастер-класс по живописи маслом. И была покорена этой техникой. Пишу пейзажи и натюрморты, интерьерные картины. Недавно увлеклась анималистикой и написанием миниатюр. Для меня очень важно передать в картине позитивный настрой, радостные эмоции, свет. Рада, когда, глядя на мои картины, люди обретают спокойствие, гармонию и хорошее настроение. Впереди ещё много планов.",
-      "links": [
-        {
-          "label": "ВКонтакте",
-          "url": "https://vk.ru/luda_bryl"
-        }
-      ],
-      "avatar": "img/tyurina/avatar.webp",
-      "works": [
-        {
-          "title": "Эльбрус",
-          "thumb": "img/tyurina/work1-400.webp",
-          "medium": "img/tyurina/work1-800.webp",
-          "full": "img/tyurina/work1-1600.webp",
-          "w": 2291,
-          "h": 1791
-        },
-        {
-          "title": "Натюрморт",
-          "thumb": "img/tyurina/work2-400.webp",
-          "medium": "img/tyurina/work2-800.webp",
-          "full": "img/tyurina/work2-1600.webp",
-          "w": 890,
-          "h": 1199
-        },
-        {
-          "title": "Рассвет на Дону",
-          "thumb": "img/tyurina/work3-400.webp",
-          "medium": "img/tyurina/work3-800.webp",
-          "full": "img/tyurina/work3-1600.webp",
-          "w": 1280,
-          "h": 1018
-        },
-        {
-          "title": "Магнолии",
-          "thumb": "img/tyurina/work4-400.webp",
-          "medium": "img/tyurina/work4-800.webp",
-          "full": "img/tyurina/work4-1600.webp",
-          "w": 1233,
-          "h": 1220
-        },
-        {
-          "title": "Художника",
-          "thumb": "img/tyurina/work5-400.webp",
-          "medium": "img/tyurina/work5-800.webp",
-          "full": "img/tyurina/work5-1600.webp",
-          "w": 720,
-          "h": 848
-        }
-      ],
-      "order": 14,
-      "section": "art-salon"
+      "order": 11,
+      "section": "art-salon",
+      "stand": "заочное участие"
     },
     {
       "id": "bordaeva",
@@ -780,8 +604,67 @@
           "h": 893
         }
       ],
-      "order": 15,
-      "section": "art-salon"
+      "order": 12,
+      "section": "art-salon",
+      "stand": "В07"
+    },
+    {
+      "id": "tyurina",
+      "name": "Брыль Людмила Николаевна",
+      "city": "Ростов-на-Дону",
+      "bio": "Родилась в ГДР, папа был военный. С детских лет живу в Ростове-на-Дону. Никогда серьёзно не занималась рисованием. А живопись казалась олицетворением тайных знаний. В зрелом возрасте совершенно случайно попала на мастер-класс по живописи маслом. И была покорена этой техникой. Пишу пейзажи и натюрморты, интерьерные картины. Недавно увлеклась анималистикой и написанием миниатюр. Для меня очень важно передать в картине позитивный настрой, радостные эмоции, свет. Рада, когда, глядя на мои картины, люди обретают спокойствие, гармонию и хорошее настроение. Впереди ещё много планов.",
+      "links": [
+        {
+          "label": "ВКонтакте",
+          "url": "https://vk.ru/luda_bryl"
+        }
+      ],
+      "avatar": "img/tyurina/avatar.webp",
+      "works": [
+        {
+          "title": "Эльбрус",
+          "thumb": "img/tyurina/work1-400.webp",
+          "medium": "img/tyurina/work1-800.webp",
+          "full": "img/tyurina/work1-1600.webp",
+          "w": 2291,
+          "h": 1791
+        },
+        {
+          "title": "Натюрморт",
+          "thumb": "img/tyurina/work2-400.webp",
+          "medium": "img/tyurina/work2-800.webp",
+          "full": "img/tyurina/work2-1600.webp",
+          "w": 890,
+          "h": 1199
+        },
+        {
+          "title": "Рассвет на Дону",
+          "thumb": "img/tyurina/work3-400.webp",
+          "medium": "img/tyurina/work3-800.webp",
+          "full": "img/tyurina/work3-1600.webp",
+          "w": 1280,
+          "h": 1018
+        },
+        {
+          "title": "Магнолии",
+          "thumb": "img/tyurina/work4-400.webp",
+          "medium": "img/tyurina/work4-800.webp",
+          "full": "img/tyurina/work4-1600.webp",
+          "w": 1233,
+          "h": 1220
+        },
+        {
+          "title": "Художника",
+          "thumb": "img/tyurina/work5-400.webp",
+          "medium": "img/tyurina/work5-800.webp",
+          "full": "img/tyurina/work5-1600.webp",
+          "w": 720,
+          "h": 848
+        }
+      ],
+      "order": 13,
+      "section": "art-salon",
+      "stand": "У03"
     },
     {
       "id": "vlasova",
@@ -800,8 +683,9 @@
           "h": 3000
         }
       ],
-      "order": 16,
-      "section": "art-salon"
+      "order": 14,
+      "section": "art-salon",
+      "stand": "Д05"
     },
     {
       "id": "vodolazova",
@@ -852,8 +736,9 @@
           "h": 3545
         }
       ],
-      "order": 17,
-      "section": "art-salon"
+      "order": 15,
+      "section": "art-salon",
+      "stand": "Г05"
     },
     {
       "id": "volvich",
@@ -901,8 +786,9 @@
           "h": 2053
         }
       ],
-      "order": 18,
-      "section": "art-salon"
+      "order": 16,
+      "section": "art-salon",
+      "stand": "Б04"
     },
     {
       "id": "gaygerova",
@@ -950,8 +836,9 @@
           "h": 3836
         }
       ],
-      "order": 19,
-      "section": "art-salon"
+      "order": 17,
+      "section": "art-salon",
+      "stand": "Б03"
     },
     {
       "id": "gasilova",
@@ -999,8 +886,9 @@
           "h": 3777
         }
       ],
-      "order": 20,
-      "section": "art-salon"
+      "order": 18,
+      "section": "art-salon",
+      "stand": "Е09"
     },
     {
       "id": "kuydina",
@@ -1048,8 +936,9 @@
           "h": 2784
         }
       ],
-      "order": 21,
-      "section": "art-salon"
+      "order": 19,
+      "section": "art-salon",
+      "stand": "А18"
     },
     {
       "id": "gureva",
@@ -1105,8 +994,9 @@
           "h": 1280
         }
       ],
-      "order": 22,
-      "section": "art-salon"
+      "order": 20,
+      "section": "art-salon",
+      "stand": "З02"
     },
     {
       "id": "guseva",
@@ -1186,8 +1076,9 @@
           "h": 1161
         }
       ],
-      "order": 23,
-      "section": "art-salon"
+      "order": 21,
+      "section": "art-salon",
+      "stand": "Р04"
     },
     {
       "id": "davalova",
@@ -1251,8 +1142,9 @@
           "h": 3088
         }
       ],
-      "order": 24,
-      "section": "art-salon"
+      "order": 22,
+      "section": "art-salon",
+      "stand": "К03"
     },
     {
       "id": "denisova",
@@ -1295,8 +1187,9 @@
           "h": 3605
         }
       ],
-      "order": 25,
-      "section": "art-salon"
+      "order": 23,
+      "section": "art-salon",
+      "stand": "Д07"
     },
     {
       "id": "dzhinaliev",
@@ -1344,8 +1237,162 @@
           "h": 6850
         }
       ],
+      "order": 24,
+      "section": "art-salon",
+      "stand": "К01"
+    },
+    {
+      "id": "donskaya",
+      "name": "МБУ ДО ДДТ, Детская художественно-прикладная школа «Донская лазурь»",
+      "city": "Ростов-на-Дону",
+      "bio": "ул. 339 Стрелковой дивизии, 12 б.\n\nНе каждый ребенок станет великим художником, но каждый научится любить искусство, видеть и ценить прекрасное, вносить частицу своего творчества в окружающий мир.\nОбучение в школе позволяет детям получить дополнительное образование в сфере изобразительного и декоративно-прикладного творчества.\n\nМы рады каждому ребенку в возрасте от 6 до 17 лет.\nНаши воспитанники принимают участие в районных, городских, областных, международных и всероссийских выставках и конкурсах. Являемся постоянными участниками выставки «Арт-Ростов».",
+      "links": [],
+      "avatar": "img/donskaya/avatar.webp",
+      "works": [
+        {
+          "title": "Павлин, Атанесова София",
+          "thumb": "img/donskaya/work1-400.webp",
+          "medium": "img/donskaya/work1-800.webp",
+          "full": "img/donskaya/work1-1600.webp",
+          "w": 918,
+          "h": 1280
+        },
+        {
+          "title": "Натюрморт, Ус Алиса",
+          "thumb": "img/donskaya/work2-400.webp",
+          "medium": "img/donskaya/work2-800.webp",
+          "full": "img/donskaya/work2-1600.webp",
+          "w": 1003,
+          "h": 1280
+        },
+        {
+          "title": "Маяк, Погромский Марк",
+          "thumb": "img/donskaya/work3-400.webp",
+          "medium": "img/donskaya/work3-800.webp",
+          "full": "img/donskaya/work3-1600.webp",
+          "w": 1018,
+          "h": 1280
+        },
+        {
+          "title": "Домик в горах, Захаров Егор",
+          "thumb": "img/donskaya/work4-400.webp",
+          "medium": "img/donskaya/work4-800.webp",
+          "full": "img/donskaya/work4-1600.webp",
+          "w": 960,
+          "h": 1280
+        },
+        {
+          "title": "Лада, Кузьменко Максим",
+          "thumb": "img/donskaya/work5-400.webp",
+          "medium": "img/donskaya/work5-800.webp",
+          "full": "img/donskaya/work5-1600.webp",
+          "w": 960,
+          "h": 1280
+        },
+        {
+          "title": "Лиса Иванова Алина",
+          "thumb": "img/donskaya/work6-400.webp",
+          "medium": "img/donskaya/work6-800.webp",
+          "full": "img/donskaya/work6-1600.webp",
+          "w": 794,
+          "h": 990
+        }
+      ],
+      "order": 25,
+      "section": "art-salon",
+      "stand": "периметр"
+    },
+    {
+      "id": "solodkiy",
+      "name": "Евгений Солодкий",
+      "city": "Ростов-на-Дону",
+      "bio": "Родился в Саратове в 1963 году, архитектор. С 1987 года - независимый художник, креатор.",
+      "links": [
+        {
+          "label": "ВКонтакте",
+          "url": "https://vk.ru/esolodkiy"
+        }
+      ],
+      "avatar": "img/solodkiy/avatar.webp",
+      "works": [
+        {
+          "title": "",
+          "thumb": "img/solodkiy/work1-400.webp",
+          "medium": "img/solodkiy/work1-800.webp",
+          "full": "img/solodkiy/work1-1600.webp",
+          "w": 2720,
+          "h": 3878
+        },
+        {
+          "title": "",
+          "thumb": "img/solodkiy/work2-400.webp",
+          "medium": "img/solodkiy/work2-800.webp",
+          "full": "img/solodkiy/work2-1600.webp",
+          "w": 2828,
+          "h": 3960
+        },
+        {
+          "title": "",
+          "thumb": "img/solodkiy/work3-400.webp",
+          "medium": "img/solodkiy/work3-800.webp",
+          "full": "img/solodkiy/work3-1600.webp",
+          "w": 2746,
+          "h": 4000
+        },
+        {
+          "title": "",
+          "thumb": "img/solodkiy/work4-400.webp",
+          "medium": "img/solodkiy/work4-800.webp",
+          "full": "img/solodkiy/work4-1600.webp",
+          "w": 2658,
+          "h": 3986
+        }
+      ],
       "order": 26,
-      "section": "art-salon"
+      "section": "art-salon",
+      "stand": "К02"
+    },
+    {
+      "id": "tarasova",
+      "name": "Евгения Алексеевна Тарасова",
+      "city": "Самара",
+      "bio": "Живописец и график, член ВТОО «Союз художников России».\nОбразование\n\n1994 г.: СХУ им.К.Петрова-Водкина\n\n1999 г.: СамГПУ.\nКартины хранятся в Самарском областном художественном музее и частных коллекциях по всему миру.\n2021 г., 2025 г. победитель регионального художественного конкурса «Премия им. К.П. Головкина» 1 место в номинации «Традиционное искусство».\n\nХудожник предлагает зрителю собственную интерпретацию реальности, наполненную любовью к пейзажу и вниманием к деталям. Картины написаны на пленэрах. Именно здесь родилось название \"Об одном и том же по-разному\". Зачастую художник стоит на горной вершине или штормовом берегу и работает в суровых условиях. Но также — это наслаждение красотой природы и хорошей ласковой погодой. Настоящее чудо пленэриста - погрузить зрителя в те же впечатления.",
+      "links": [
+        {
+          "label": "ВКонтакте",
+          "url": "https://vk.com/evatarasoff"
+        }
+      ],
+      "avatar": "img/tarasova/avatar.webp",
+      "works": [
+        {
+          "title": "",
+          "thumb": "img/tarasova/work1-400.webp",
+          "medium": "img/tarasova/work1-800.webp",
+          "full": "img/tarasova/work1-1600.webp",
+          "w": 3904,
+          "h": 2676
+        },
+        {
+          "title": "Миг лета 90 75 см холст акрил",
+          "thumb": "img/tarasova/work2-400.webp",
+          "medium": "img/tarasova/work2-800.webp",
+          "full": "img/tarasova/work2-1600.webp",
+          "w": 3096,
+          "h": 3876
+        },
+        {
+          "title": "Удачный улов 100 100 см холст аерил",
+          "thumb": "img/tarasova/work3-400.webp",
+          "medium": "img/tarasova/work3-800.webp",
+          "full": "img/tarasova/work3-1600.webp",
+          "w": 850,
+          "h": 870
+        }
+      ],
+      "order": 27,
+      "section": "art-salon",
+      "stand": "Е01"
     },
     {
       "id": "ereschenko",
@@ -1396,8 +1443,9 @@
           "h": 4160
         }
       ],
-      "order": 27,
-      "section": "art-salon"
+      "order": 28,
+      "section": "art-salon",
+      "stand": "М07"
     },
     {
       "id": "ermolaeva",
@@ -1449,8 +1497,9 @@
           "h": 3879
         }
       ],
-      "order": 28,
-      "section": "art-salon"
+      "order": 29,
+      "section": "art-salon",
+      "stand": "Ж04"
     },
     {
       "id": "zhegulova",
@@ -1502,8 +1551,9 @@
           "h": 3219
         }
       ],
-      "order": 29,
-      "section": "art-salon"
+      "order": 30,
+      "section": "art-salon",
+      "stand": "И05"
     },
     {
       "id": "zhemoytina",
@@ -1551,8 +1601,9 @@
           "h": 4032
         }
       ],
-      "order": 30,
-      "section": "art-salon"
+      "order": 31,
+      "section": "art-salon",
+      "stand": "Ж08"
     },
     {
       "id": "zavgorodniy",
@@ -1603,8 +1654,54 @@
           "h": 1080
         }
       ],
-      "order": 31,
-      "section": "art-salon"
+      "order": 32,
+      "section": "art-salon",
+      "stand": "В05"
+    },
+    {
+      "id": "prikolotina",
+      "name": "Художественная студия «ЗЕВС арт», Приколотина Екатерина Леонидовна",
+      "city": "Шахты",
+      "bio": "ул. Шевченко 141, оф. 12\n\nМоя живопись - отражение внутреннего мира через глубокую связь с душой. Это своего рода зеркало, передающее чувства, эмоции, мысли. Через краски я показываю свою точку зрения на мир и создаю пространство для размышлений. Искусство живописи позволяет мне выразить то, что не передать словами.",
+      "links": [],
+      "avatar": "img/prikolotina/avatar.webp",
+      "works": [
+        {
+          "title": "",
+          "thumb": "img/prikolotina/work1-400.webp",
+          "medium": "img/prikolotina/work1-800.webp",
+          "full": "img/prikolotina/work1-1600.webp",
+          "w": 4222,
+          "h": 5742
+        },
+        {
+          "title": "",
+          "thumb": "img/prikolotina/work2-400.webp",
+          "medium": "img/prikolotina/work2-800.webp",
+          "full": "img/prikolotina/work2-1600.webp",
+          "w": 4786,
+          "h": 5694
+        },
+        {
+          "title": "",
+          "thumb": "img/prikolotina/work3-400.webp",
+          "medium": "img/prikolotina/work3-800.webp",
+          "full": "img/prikolotina/work3-1600.webp",
+          "w": 1662,
+          "h": 2231
+        },
+        {
+          "title": "",
+          "thumb": "img/prikolotina/work4-400.webp",
+          "medium": "img/prikolotina/work4-800.webp",
+          "full": "img/prikolotina/work4-1600.webp",
+          "w": 581,
+          "h": 776
+        }
+      ],
+      "order": 33,
+      "section": "art-salon",
+      "stand": "П02"
     },
     {
       "id": "zlatomrezova",
@@ -1656,12 +1753,13 @@
           "h": 1268
         }
       ],
-      "order": 32,
-      "section": "art-salon"
+      "order": 34,
+      "section": "art-salon",
+      "stand": "О06"
     },
     {
       "id": "ilchenko",
-      "name": "Наталья Ильченко, «Интерьерная живопись»",
+      "name": "Ильченко Наталья, «Интерьерная живопись»",
       "city": "Ростов-на-Дону",
       "bio": "ул. Плиева, 70\n\nХудожник-декоратор с 20-летним опытом. Фундамент классического образования и 10 лет работы в художественной школе позволили мне создать уникальный цех росписи по дереву, чьи матрешки и сувениры стали визитной карточкой нашего региона. Сегодня мой опыт воплощен в авторской методике обучения интерьерной живописи. Я объединяю традиции прикладного искусства с современными техниками (рельеф, поталь), помогая ученикам создавать картины, которые становятся душой интерьера.",
       "links": [
@@ -1713,8 +1811,9 @@
           "h": 7324
         }
       ],
-      "order": 33,
-      "section": "art-salon"
+      "order": 35,
+      "section": "art-salon",
+      "stand": "А11"
     },
     {
       "id": "istomina",
@@ -1766,8 +1865,9 @@
           "h": 1737
         }
       ],
-      "order": 34,
-      "section": "art-salon"
+      "order": 36,
+      "section": "art-salon",
+      "stand": "И03"
     },
     {
       "id": "kalinina",
@@ -1810,65 +1910,9 @@
           "h": 1021
         }
       ],
-      "order": 35,
-      "section": "art-salon"
-    },
-    {
-      "id": "peregrimova",
-      "name": "Картины с посланием, Перегримова Ольга",
-      "city": "Краснодар",
-      "bio": "Акрил и текстурная паста.\nМолодой художник, мастер сакральной геометрии. Создаю энерго-картины с посланиями на позитивное развитие. Каждая картина несет энергию позитивных изменений. Изменения происходят как в состоянии ее владельца из минуса в плюс, так и происходит гармонизация пространства, где картина находится. Это Изобилие, Любовь, Гармония, Баланс, Масштаб, Бесконечное Богатство Вселенной, Спокойствие, Энергия, Мир, Свет, Расширение и это еще не весь список возможных посланий.",
-      "links": [
-        {
-          "label": "ВКонтакте",
-          "url": "https://vk.com/im/channels/-232011229"
-        }
-      ],
-      "avatar": "img/peregrimova/avatar.webp",
-      "works": [
-        {
-          "title": "",
-          "thumb": "img/peregrimova/work1-400.webp",
-          "medium": "img/peregrimova/work1-800.webp",
-          "full": "img/peregrimova/work1-1600.webp",
-          "w": 643,
-          "h": 633
-        },
-        {
-          "title": "",
-          "thumb": "img/peregrimova/work2-400.webp",
-          "medium": "img/peregrimova/work2-800.webp",
-          "full": "img/peregrimova/work2-1600.webp",
-          "w": 635,
-          "h": 634
-        },
-        {
-          "title": "",
-          "thumb": "img/peregrimova/work3-400.webp",
-          "medium": "img/peregrimova/work3-800.webp",
-          "full": "img/peregrimova/work3-1600.webp",
-          "w": 640,
-          "h": 634
-        },
-        {
-          "title": "",
-          "thumb": "img/peregrimova/work4-400.webp",
-          "medium": "img/peregrimova/work4-800.webp",
-          "full": "img/peregrimova/work4-1600.webp",
-          "w": 629,
-          "h": 632
-        },
-        {
-          "title": "",
-          "thumb": "img/peregrimova/work5-400.webp",
-          "medium": "img/peregrimova/work5-800.webp",
-          "full": "img/peregrimova/work5-1600.webp",
-          "w": 1536,
-          "h": 2048
-        }
-      ],
-      "order": 36,
-      "section": "art-salon"
+      "order": 37,
+      "section": "art-salon",
+      "stand": "О02"
     },
     {
       "id": "kalugova",
@@ -1924,8 +1968,9 @@
           "h": 2578
         }
       ],
-      "order": 37,
-      "section": "art-salon"
+      "order": 38,
+      "section": "art-salon",
+      "stand": "В08"
     },
     {
       "id": "kargin",
@@ -1973,8 +2018,120 @@
           "h": 1592
         }
       ],
-      "order": 38,
-      "section": "art-salon"
+      "order": 39,
+      "section": "art-salon",
+      "stand": "М02"
+    },
+    {
+      "id": "peregrimova",
+      "name": "Картины с посланием, Перегримова Ольга",
+      "city": "Краснодар",
+      "bio": "Акрил и текстурная паста.\nМолодой художник, мастер сакральной геометрии. Создаю энерго-картины с посланиями на позитивное развитие. Каждая картина несет энергию позитивных изменений. Изменения происходят как в состоянии ее владельца из минуса в плюс, так и происходит гармонизация пространства, где картина находится. Это Изобилие, Любовь, Гармония, Баланс, Масштаб, Бесконечное Богатство Вселенной, Спокойствие, Энергия, Мир, Свет, Расширение и это еще не весь список возможных посланий.",
+      "links": [
+        {
+          "label": "ВКонтакте",
+          "url": "https://vk.com/im/channels/-232011229"
+        }
+      ],
+      "avatar": "img/peregrimova/avatar.webp",
+      "works": [
+        {
+          "title": "",
+          "thumb": "img/peregrimova/work1-400.webp",
+          "medium": "img/peregrimova/work1-800.webp",
+          "full": "img/peregrimova/work1-1600.webp",
+          "w": 643,
+          "h": 633
+        },
+        {
+          "title": "",
+          "thumb": "img/peregrimova/work2-400.webp",
+          "medium": "img/peregrimova/work2-800.webp",
+          "full": "img/peregrimova/work2-1600.webp",
+          "w": 635,
+          "h": 634
+        },
+        {
+          "title": "",
+          "thumb": "img/peregrimova/work3-400.webp",
+          "medium": "img/peregrimova/work3-800.webp",
+          "full": "img/peregrimova/work3-1600.webp",
+          "w": 640,
+          "h": 634
+        },
+        {
+          "title": "",
+          "thumb": "img/peregrimova/work4-400.webp",
+          "medium": "img/peregrimova/work4-800.webp",
+          "full": "img/peregrimova/work4-1600.webp",
+          "w": 629,
+          "h": 632
+        },
+        {
+          "title": "",
+          "thumb": "img/peregrimova/work5-400.webp",
+          "medium": "img/peregrimova/work5-800.webp",
+          "full": "img/peregrimova/work5-1600.webp",
+          "w": 1536,
+          "h": 2048
+        }
+      ],
+      "order": 40,
+      "section": "art-salon",
+      "stand": "З05"
+    },
+    {
+      "id": "kobozev",
+      "name": "Кобозев Сергей Анатольевич",
+      "city": "Ростов-на-Дону",
+      "bio": "Я не профессиональный художник, но рисование всегда было частью моей жизни. С детства увлекался этим искусством и продолжал развивать свои навыки. Более 10 лет занимался аэрографией параллельно с живописью, создавая уникальные работы и экспериментируя с техниками.",
+      "links": [],
+      "avatar": "img/kobozev/avatar.webp",
+      "works": [
+        {
+          "title": "",
+          "thumb": "img/kobozev/work1-400.webp",
+          "medium": "img/kobozev/work1-800.webp",
+          "full": "img/kobozev/work1-1600.webp",
+          "w": 3744,
+          "h": 5616
+        },
+        {
+          "title": "Энерго проэкт",
+          "thumb": "img/kobozev/work2-400.webp",
+          "medium": "img/kobozev/work2-800.webp",
+          "full": "img/kobozev/work2-1600.webp",
+          "w": 3744,
+          "h": 5616
+        },
+        {
+          "title": "",
+          "thumb": "img/kobozev/work3-400.webp",
+          "medium": "img/kobozev/work3-800.webp",
+          "full": "img/kobozev/work3-1600.webp",
+          "w": 3744,
+          "h": 5616
+        },
+        {
+          "title": "",
+          "thumb": "img/kobozev/work4-400.webp",
+          "medium": "img/kobozev/work4-800.webp",
+          "full": "img/kobozev/work4-1600.webp",
+          "w": 3252,
+          "h": 2713
+        },
+        {
+          "title": "",
+          "thumb": "img/kobozev/work5-400.webp",
+          "medium": "img/kobozev/work5-800.webp",
+          "full": "img/kobozev/work5-1600.webp",
+          "w": 1280,
+          "h": 1270
+        }
+      ],
+      "order": 41,
+      "section": "art-salon",
+      "stand": "А10"
     },
     {
       "id": "kovaleva",
@@ -2026,60 +2183,9 @@
           "h": 395
         }
       ],
-      "order": 39,
-      "section": "art-salon"
-    },
-    {
-      "id": "kobozev",
-      "name": "Кобозев Сергей Анатольевич",
-      "city": "Ростов-на-Дону",
-      "bio": "Я не профессиональный художник, но рисование всегда было частью моей жизни. С детства увлекался этим искусством и продолжал развивать свои навыки. Более 10 лет занимался аэрографией параллельно с живописью, создавая уникальные работы и экспериментируя с техниками.",
-      "links": [],
-      "avatar": "img/kobozev/avatar.webp",
-      "works": [
-        {
-          "title": "",
-          "thumb": "img/kobozev/work1-400.webp",
-          "medium": "img/kobozev/work1-800.webp",
-          "full": "img/kobozev/work1-1600.webp",
-          "w": 3744,
-          "h": 5616
-        },
-        {
-          "title": "Энерго проэкт",
-          "thumb": "img/kobozev/work2-400.webp",
-          "medium": "img/kobozev/work2-800.webp",
-          "full": "img/kobozev/work2-1600.webp",
-          "w": 3744,
-          "h": 5616
-        },
-        {
-          "title": "",
-          "thumb": "img/kobozev/work3-400.webp",
-          "medium": "img/kobozev/work3-800.webp",
-          "full": "img/kobozev/work3-1600.webp",
-          "w": 3744,
-          "h": 5616
-        },
-        {
-          "title": "",
-          "thumb": "img/kobozev/work4-400.webp",
-          "medium": "img/kobozev/work4-800.webp",
-          "full": "img/kobozev/work4-1600.webp",
-          "w": 3252,
-          "h": 2713
-        },
-        {
-          "title": "",
-          "thumb": "img/kobozev/work5-400.webp",
-          "medium": "img/kobozev/work5-800.webp",
-          "full": "img/kobozev/work5-1600.webp",
-          "w": 1280,
-          "h": 1270
-        }
-      ],
-      "order": 40,
-      "section": "art-salon"
+      "order": 42,
+      "section": "art-salon",
+      "stand": "М08"
     },
     {
       "id": "kozin",
@@ -2130,8 +2236,9 @@
           "h": 1845
         }
       ],
-      "order": 41,
-      "section": "art-salon"
+      "order": 43,
+      "section": "art-salon",
+      "stand": "М07"
     },
     {
       "id": "kolesnik",
@@ -2187,8 +2294,54 @@
           "h": 2227
         }
       ],
-      "order": 42,
-      "section": "art-salon"
+      "order": 44,
+      "section": "art-salon",
+      "stand": "Д03"
+    },
+    {
+      "id": "petrishina",
+      "name": "Студия «Колорит»",
+      "city": "Ростов-на-Дону",
+      "bio": "Студия изобразительного искусства была образована в 1961 г. во Дворце культуры завода «Ростсельмаш» под руководством известного ростовского художника Келлера П.С. Работы студийцев экспонировались на городских, областных и всесоюзных выставках народного творчества в 70-90-х годах прошлого века в Москве и за рубежом: в Болгарии, Германии, Греции. Более 10 лет студия «Колорит» экспонирует свои работы в Донской государственной публичной библиотеке, а с 2012 г. в «ДонЭкспоцентре».\n\nУчебная программа студии основана на реалистических традициях изобразительного искусства.\n\nС 1976 г. и по настоящее время студией руководит художник Красненко Валентина Ивановна. Добро пожаловать в нашу студию!",
+      "links": [],
+      "avatar": "img/petrishina/avatar.webp",
+      "works": [
+        {
+          "title": "Розы",
+          "thumb": "img/petrishina/work1-400.webp",
+          "medium": "img/petrishina/work1-800.webp",
+          "full": "img/petrishina/work1-1600.webp",
+          "w": 2497,
+          "h": 3614
+        },
+        {
+          "title": "",
+          "thumb": "img/petrishina/work2-400.webp",
+          "medium": "img/petrishina/work2-800.webp",
+          "full": "img/petrishina/work2-1600.webp",
+          "w": 3309,
+          "h": 2680
+        },
+        {
+          "title": "",
+          "thumb": "img/petrishina/work3-400.webp",
+          "medium": "img/petrishina/work3-800.webp",
+          "full": "img/petrishina/work3-1600.webp",
+          "w": 2262,
+          "h": 3108
+        },
+        {
+          "title": "",
+          "thumb": "img/petrishina/work4-400.webp",
+          "medium": "img/petrishina/work4-800.webp",
+          "full": "img/petrishina/work4-1600.webp",
+          "w": 2592,
+          "h": 1936
+        }
+      ],
+      "order": 45,
+      "section": "art-salon",
+      "stand": "А02"
     },
     {
       "id": "koporushkina",
@@ -2239,57 +2392,9 @@
           "h": 1280
         }
       ],
-      "order": 43,
-      "section": "art-salon"
-    },
-    {
-      "id": "komova",
-      "name": "Лилия Комова",
-      "city": "Ленинградская",
-      "bio": "Краснодарский край\n\nВ основе творчества - любовь к природе и эксперимент с материалами. Мой уникальный стиль соединяет современное искусство и анимализм через микс-медиа арт, живопись, невероятный декор. Это искусство на грани скульптуры и живописи, где через слои материалов и вставки света создается эффект внутреннего сияния. Каждая деталь играет и отражает, вызывая вдохновение и радость.",
-      "links": [
-        {
-          "label": "ВКонтакте",
-          "url": "https://vk.com/liliyaliart"
-        }
-      ],
-      "avatar": "img/komova/avatar.webp",
-      "works": [
-        {
-          "title": "",
-          "thumb": "img/komova/work1-400.webp",
-          "medium": "img/komova/work1-800.webp",
-          "full": "img/komova/work1-1600.webp",
-          "w": 2033,
-          "h": 2735
-        },
-        {
-          "title": "",
-          "thumb": "img/komova/work2-400.webp",
-          "medium": "img/komova/work2-800.webp",
-          "full": "img/komova/work2-1600.webp",
-          "w": 1972,
-          "h": 2836
-        },
-        {
-          "title": "",
-          "thumb": "img/komova/work3-400.webp",
-          "medium": "img/komova/work3-800.webp",
-          "full": "img/komova/work3-1600.webp",
-          "w": 1953,
-          "h": 2793
-        },
-        {
-          "title": "",
-          "thumb": "img/komova/work4-400.webp",
-          "medium": "img/komova/work4-800.webp",
-          "full": "img/komova/work4-1600.webp",
-          "w": 1760,
-          "h": 2842
-        }
-      ],
-      "order": 44,
-      "section": "art-salon"
+      "order": 46,
+      "section": "art-salon",
+      "stand": "М07"
     },
     {
       "id": "koryagina",
@@ -2349,49 +2454,9 @@
           "h": 1066
         }
       ],
-      "order": 45,
-      "section": "art-salon"
-    },
-    {
-      "id": "kurzanova",
-      "name": "Курзанова Ольга Семеновна",
-      "city": "Москва",
-      "bio": "Художник стремящийся найти новые ходы.\n\nРодилась в 1975 в Москве.\n\nЧлен Творческого Союза художников России.\n\nЧлен Московского Художественного Фонда.\n\nЖивет и работает в Москве.\nС 2013 ведет активную творческую деятельность, являясь участником многочисленных групповых выставок. Вдохновением художника является сама жизнь, в ярких ее проявлениях. Черно-белые изображения выполняют основные задачи этого художника, усиливают восприятие зрителя и не отвлекают от сути произведения.\n\nЖенщина-творец — это многогранный мир. Её стиль - самовыражение художника, передача чувств, образов, впечатления, энергии, где-то он с долей иронии, лирика души.\n\nКартины художника находятся в собрании Государственного Дарвиновского музея, в собрании Историко - краеведческого музея г. Дорогобуж, Россия.\n\nИкона принята в дар, Храм святого мученика и Чудотворца Трифона в Напрудном, г. Москва.\n\nТак же картины находятся в частных коллекциях в России, Армении, Таджикистане, США, Европы, Австралии.",
-      "links": [
-        {
-          "label": "Сайт",
-          "url": "https://k-olga.com"
-        }
-      ],
-      "avatar": "img/kurzanova/avatar.webp",
-      "works": [
-        {
-          "title": "",
-          "thumb": "img/kurzanova/work1-400.webp",
-          "medium": "img/kurzanova/work1-800.webp",
-          "full": "img/kurzanova/work1-1600.webp",
-          "w": 2977,
-          "h": 3000
-        },
-        {
-          "title": "",
-          "thumb": "img/kurzanova/work2-400.webp",
-          "medium": "img/kurzanova/work2-800.webp",
-          "full": "img/kurzanova/work2-1600.webp",
-          "w": 999,
-          "h": 1000
-        },
-        {
-          "title": "",
-          "thumb": "img/kurzanova/work3-400.webp",
-          "medium": "img/kurzanova/work3-800.webp",
-          "full": "img/kurzanova/work3-1600.webp",
-          "w": 3452,
-          "h": 3750
-        }
-      ],
-      "order": 46,
-      "section": "art-salon"
+      "order": 47,
+      "section": "art-salon",
+      "stand": "Г04"
     },
     {
       "id": "koe",
@@ -2450,8 +2515,51 @@
           "h": 2257
         }
       ],
-      "order": 47,
-      "section": "art-salon"
+      "order": 48,
+      "section": "art-salon",
+      "stand": "Д02"
+    },
+    {
+      "id": "kurzanova",
+      "name": "Курзанова Ольга Семеновна",
+      "city": "Москва",
+      "bio": "Художник стремящийся найти новые ходы.\n\nРодилась в 1975 в Москве.\n\nЧлен Творческого Союза художников России.\n\nЧлен Московского Художественного Фонда.\n\nЖивет и работает в Москве.\nС 2013 ведет активную творческую деятельность, являясь участником многочисленных групповых выставок. Вдохновением художника является сама жизнь, в ярких ее проявлениях. Черно-белые изображения выполняют основные задачи этого художника, усиливают восприятие зрителя и не отвлекают от сути произведения.\n\nЖенщина-творец — это многогранный мир. Её стиль - самовыражение художника, передача чувств, образов, впечатления, энергии, где-то он с долей иронии, лирика души.\n\nКартины художника находятся в собрании Государственного Дарвиновского музея, в собрании Историко - краеведческого музея г. Дорогобуж, Россия.\n\nИкона принята в дар, Храм святого мученика и Чудотворца Трифона в Напрудном, г. Москва.\n\nТак же картины находятся в частных коллекциях в России, Армении, Таджикистане, США, Европы, Австралии.",
+      "links": [
+        {
+          "label": "Сайт",
+          "url": "https://k-olga.com"
+        }
+      ],
+      "avatar": "img/kurzanova/avatar.webp",
+      "works": [
+        {
+          "title": "",
+          "thumb": "img/kurzanova/work1-400.webp",
+          "medium": "img/kurzanova/work1-800.webp",
+          "full": "img/kurzanova/work1-1600.webp",
+          "w": 2977,
+          "h": 3000
+        },
+        {
+          "title": "",
+          "thumb": "img/kurzanova/work2-400.webp",
+          "medium": "img/kurzanova/work2-800.webp",
+          "full": "img/kurzanova/work2-1600.webp",
+          "w": 999,
+          "h": 1000
+        },
+        {
+          "title": "",
+          "thumb": "img/kurzanova/work3-400.webp",
+          "medium": "img/kurzanova/work3-800.webp",
+          "full": "img/kurzanova/work3-1600.webp",
+          "w": 3452,
+          "h": 3750
+        }
+      ],
+      "order": 49,
+      "section": "art-salon",
+      "stand": "И01"
     },
     {
       "id": "kucherov",
@@ -2491,12 +2599,13 @@
           "h": 3000
         }
       ],
-      "order": 48,
-      "section": "art-salon"
+      "order": 50,
+      "section": "art-salon",
+      "stand": "Г01"
     },
     {
       "id": "lazarev",
-      "name": "Дмитрий Лазарев",
+      "name": "Лазарев Дмитрий Евгеньевич",
       "city": "Ростов-на-Дону",
       "bio": "Дмитрий_Арт_Лазарев\n\nРостовский художник, член Союза художников РФ(ТСПХ). Закончил Ростовский Архитектурный Институт. Бакалавр и Магистр архитектуры. Почетный член международной академии современных искусств (МАСИ).\n\nОбладатель 3-х наград на конкурсе \"Великая Копия\" под эгидой Евразийского Арт Союза в Москве. Иллюстрировал несколько книг, посвященных истории Донского края. Одна из картин художника находится в собрании Музея Современного Изобразительного Искусства (МСИИД) в г. Ростов-на-Дону, а также в музее К. Коровина в Гурзуфе. Читает курс лекций, посвященный русским художникам-передвижникам 19 века.",
       "links": [
@@ -2540,8 +2649,9 @@
           "h": 2845
         }
       ],
-      "order": 49,
-      "section": "art-salon"
+      "order": 51,
+      "section": "art-salon",
+      "stand": "В03"
     },
     {
       "id": "larev",
@@ -2592,8 +2702,9 @@
           "h": 1280
         }
       ],
-      "order": 50,
-      "section": "art-salon"
+      "order": 52,
+      "section": "art-salon",
+      "stand": "В06"
     },
     {
       "id": "larkova",
@@ -2636,8 +2747,88 @@
           "h": 2933
         }
       ],
-      "order": 51,
-      "section": "art-salon"
+      "order": 53,
+      "section": "art-salon",
+      "stand": "Д04"
+    },
+    {
+      "id": "denisova2",
+      "name": "Студия «Ли-Дизайн», Денисова Лидия Михайловна",
+      "city": "Шахты",
+      "bio": "Дизайнер, декоратор, художник, нумеролог. Окончила Ростовский художественно-строительный колледж и Южно-Российский гуманитарный институт (факультет графического дизайна). Более 10 лет работала в рекламе, с 2013 г. занимается декором для праздников.\n\nВ 2017 г. провела персональную выставку «Через призму сознания» в Шахтах. С 2022 г. изучает эзотерику и нумерологию, что повлияло на её творчество. В написании картин, видит способ самовыражения и раскрытия своего творческого потенциала.",
+      "links": [],
+      "avatar": "img/denisova2/avatar.webp",
+      "works": [
+        {
+          "title": "Вселенная вадрат",
+          "thumb": "img/denisova2/work1-400.webp",
+          "medium": "img/denisova2/work1-800.webp",
+          "full": "img/denisova2/work1-1600.webp",
+          "w": 3408,
+          "h": 3592
+        },
+        {
+          "title": "Безликая квадрат",
+          "thumb": "img/denisova2/work2-400.webp",
+          "medium": "img/denisova2/work2-800.webp",
+          "full": "img/denisova2/work2-1600.webp",
+          "w": 3408,
+          "h": 3880
+        }
+      ],
+      "order": 54,
+      "section": "art-salon",
+      "stand": "Д07"
+    },
+    {
+      "id": "komova",
+      "name": "Лилия Комова",
+      "city": "Ленинградская",
+      "bio": "Краснодарский край\n\nВ основе творчества - любовь к природе и эксперимент с материалами. Мой уникальный стиль соединяет современное искусство и анимализм через микс-медиа арт, живопись, невероятный декор. Это искусство на грани скульптуры и живописи, где через слои материалов и вставки света создается эффект внутреннего сияния. Каждая деталь играет и отражает, вызывая вдохновение и радость.",
+      "links": [
+        {
+          "label": "ВКонтакте",
+          "url": "https://vk.com/liliyaliart"
+        }
+      ],
+      "avatar": "img/komova/avatar.webp",
+      "works": [
+        {
+          "title": "",
+          "thumb": "img/komova/work1-400.webp",
+          "medium": "img/komova/work1-800.webp",
+          "full": "img/komova/work1-1600.webp",
+          "w": 2033,
+          "h": 2735
+        },
+        {
+          "title": "",
+          "thumb": "img/komova/work2-400.webp",
+          "medium": "img/komova/work2-800.webp",
+          "full": "img/komova/work2-1600.webp",
+          "w": 1972,
+          "h": 2836
+        },
+        {
+          "title": "",
+          "thumb": "img/komova/work3-400.webp",
+          "medium": "img/komova/work3-800.webp",
+          "full": "img/komova/work3-1600.webp",
+          "w": 1953,
+          "h": 2793
+        },
+        {
+          "title": "",
+          "thumb": "img/komova/work4-400.webp",
+          "medium": "img/komova/work4-800.webp",
+          "full": "img/komova/work4-1600.webp",
+          "w": 1760,
+          "h": 2842
+        }
+      ],
+      "order": 55,
+      "section": "art-salon",
+      "stand": "В04"
     },
     {
       "id": "lobanova",
@@ -2696,57 +2887,9 @@
           "h": 2400
         }
       ],
-      "order": 52,
-      "section": "art-salon"
-    },
-    {
-      "id": "lyubetskaya",
-      "name": "Любецкая Антонина Анатольевна",
-      "city": "Ростов-на-Дону",
-      "bio": "Родилась в г. Новочеркасск.\n\nЧлен ТСХР.\n\nРаботает в технике масло, холст. В жанрах анималистика, натюрморт, пейзаж.\n\nУчастник выставок в г. Ростов-на-Дону, «Арт-Ростов» (с 2019г. по 2025 г); в г. Москве «Ладья. Весенняя фантазия-2022», «Ладья. Зимняя сказка- 2022», «Ладья. Зимняя сказка- 2023»; выставка членов ТСХР «Котовасия» выставочный зал «Авангард» в г. Ростов-на-Дону в 2025 г., выставка в музее им. Дурова в г. Таганроге «На арене - ФАРС» в 2025 г.\n\nКартины находятся в частных коллекциях по всей России и за рубежом (Нидерланды, США, Австралия, Израиль и др.)",
-      "links": [
-        {
-          "label": "Сайт",
-          "url": "https://livemaster.ru/antoninka"
-        }
-      ],
-      "avatar": "img/lyubetskaya/avatar.webp",
-      "works": [
-        {
-          "title": "",
-          "thumb": "img/lyubetskaya/work1-400.webp",
-          "medium": "img/lyubetskaya/work1-800.webp",
-          "full": "img/lyubetskaya/work1-1600.webp",
-          "w": 2835,
-          "h": 3464
-        },
-        {
-          "title": "",
-          "thumb": "img/lyubetskaya/work2-400.webp",
-          "medium": "img/lyubetskaya/work2-800.webp",
-          "full": "img/lyubetskaya/work2-1600.webp",
-          "w": 3758,
-          "h": 2684
-        },
-        {
-          "title": "",
-          "thumb": "img/lyubetskaya/work3-400.webp",
-          "medium": "img/lyubetskaya/work3-800.webp",
-          "full": "img/lyubetskaya/work3-1600.webp",
-          "w": 2316,
-          "h": 3242
-        },
-        {
-          "title": "",
-          "thumb": "img/lyubetskaya/work4-400.webp",
-          "medium": "img/lyubetskaya/work4-800.webp",
-          "full": "img/lyubetskaya/work4-1600.webp",
-          "w": 2419,
-          "h": 2419
-        }
-      ],
-      "order": 53,
-      "section": "art-salon"
+      "order": 56,
+      "section": "art-salon",
+      "stand": "Р01"
     },
     {
       "id": "lymar",
@@ -2810,8 +2953,59 @@
           "h": 640
         }
       ],
-      "order": 54,
-      "section": "art-salon"
+      "order": 57,
+      "section": "art-salon",
+      "stand": "Е03"
+    },
+    {
+      "id": "lyubetskaya",
+      "name": "Любецкая Антонина Анатольевна",
+      "city": "Ростов-на-Дону",
+      "bio": "Родилась в г. Новочеркасск.\n\nЧлен ТСХР.\n\nРаботает в технике масло, холст. В жанрах анималистика, натюрморт, пейзаж.\n\nУчастник выставок в г. Ростов-на-Дону, «Арт-Ростов» (с 2019г. по 2025 г); в г. Москве «Ладья. Весенняя фантазия-2022», «Ладья. Зимняя сказка- 2022», «Ладья. Зимняя сказка- 2023»; выставка членов ТСХР «Котовасия» выставочный зал «Авангард» в г. Ростов-на-Дону в 2025 г., выставка в музее им. Дурова в г. Таганроге «На арене - ФАРС» в 2025 г.\n\nКартины находятся в частных коллекциях по всей России и за рубежом (Нидерланды, США, Австралия, Израиль и др.)",
+      "links": [
+        {
+          "label": "Сайт",
+          "url": "https://livemaster.ru/antoninka"
+        }
+      ],
+      "avatar": "img/lyubetskaya/avatar.webp",
+      "works": [
+        {
+          "title": "",
+          "thumb": "img/lyubetskaya/work1-400.webp",
+          "medium": "img/lyubetskaya/work1-800.webp",
+          "full": "img/lyubetskaya/work1-1600.webp",
+          "w": 2835,
+          "h": 3464
+        },
+        {
+          "title": "",
+          "thumb": "img/lyubetskaya/work2-400.webp",
+          "medium": "img/lyubetskaya/work2-800.webp",
+          "full": "img/lyubetskaya/work2-1600.webp",
+          "w": 3758,
+          "h": 2684
+        },
+        {
+          "title": "",
+          "thumb": "img/lyubetskaya/work3-400.webp",
+          "medium": "img/lyubetskaya/work3-800.webp",
+          "full": "img/lyubetskaya/work3-1600.webp",
+          "w": 2316,
+          "h": 3242
+        },
+        {
+          "title": "",
+          "thumb": "img/lyubetskaya/work4-400.webp",
+          "medium": "img/lyubetskaya/work4-800.webp",
+          "full": "img/lyubetskaya/work4-1600.webp",
+          "w": 2419,
+          "h": 2419
+        }
+      ],
+      "order": 58,
+      "section": "art-salon",
+      "stand": "А04"
     },
     {
       "id": "lebedev",
@@ -2854,8 +3048,59 @@
           "h": 3632
         }
       ],
-      "order": 55,
-      "section": "art-salon"
+      "order": 59,
+      "section": "art-salon",
+      "stand": "Ж02"
+    },
+    {
+      "id": "khudozhnika",
+      "name": "Арт школа-студия «Мастерская Художника»",
+      "city": "Ростов-на-Дону",
+      "bio": "ул. 18 линия, 8, 3 этаж, оф. 304\n\nАрт школа-студия «Мастерская художника» — это пространство, которое специализируется на проведении увлекательных мастер-классов по живописи и керамике для детей и взрослых, а также создании художественных авторских произведений и работ под заказ: от классической живописи до выразительных барельефов и муралов на стенах, которые становятся украшением интерьеров и фасадов городских зданий. Профессионализм художников студии гарантирует безупречный результат в каждом проекте.",
+      "links": [
+        {
+          "label": "Сайт",
+          "url": "https://masterskaya-hudozhnika.ru"
+        }
+      ],
+      "avatar": "img/khudozhnika/avatar.webp",
+      "works": [
+        {
+          "title": "",
+          "thumb": "img/khudozhnika/work1-400.webp",
+          "medium": "img/khudozhnika/work1-800.webp",
+          "full": "img/khudozhnika/work1-1600.webp",
+          "w": 1179,
+          "h": 1453
+        },
+        {
+          "title": "",
+          "thumb": "img/khudozhnika/work2-400.webp",
+          "medium": "img/khudozhnika/work2-800.webp",
+          "full": "img/khudozhnika/work2-1600.webp",
+          "w": 3024,
+          "h": 4032
+        },
+        {
+          "title": "",
+          "thumb": "img/khudozhnika/work3-400.webp",
+          "medium": "img/khudozhnika/work3-800.webp",
+          "full": "img/khudozhnika/work3-1600.webp",
+          "w": 946,
+          "h": 895
+        },
+        {
+          "title": "",
+          "thumb": "img/khudozhnika/work4-400.webp",
+          "medium": "img/khudozhnika/work4-800.webp",
+          "full": "img/khudozhnika/work4-1600.webp",
+          "w": 1040,
+          "h": 1463
+        }
+      ],
+      "order": 60,
+      "section": "art-salon",
+      "stand": "И06"
     },
     {
       "id": "matsik",
@@ -2898,68 +3143,9 @@
           "h": 1746
         }
       ],
-      "order": 56,
-      "section": "art-salon"
-    },
-    {
-      "id": "donskaya",
-      "name": "МБУ ДО ДДТ, Детская художественно-прикладная школа «Донская лазурь»",
-      "city": "Ростов-на-Дону",
-      "bio": "ул. 339 Стрелковой дивизии, 12 б.\n\nНе каждый ребенок станет великим художником, но каждый научится любить искусство, видеть и ценить прекрасное, вносить частицу своего творчества в окружающий мир.\nОбучение в школе позволяет детям получить дополнительное образование в сфере изобразительного и декоративно-прикладного творчества.\n\nМы рады каждому ребенку в возрасте от 6 до 17 лет.\nНаши воспитанники принимают участие в районных, городских, областных, международных и всероссийских выставках и конкурсах. Являемся постоянными участниками выставки «Арт-Ростов».",
-      "links": [],
-      "avatar": "img/donskaya/avatar.webp",
-      "works": [
-        {
-          "title": "Павлин, Атанесова София",
-          "thumb": "img/donskaya/work1-400.webp",
-          "medium": "img/donskaya/work1-800.webp",
-          "full": "img/donskaya/work1-1600.webp",
-          "w": 918,
-          "h": 1280
-        },
-        {
-          "title": "Натюрморт, Ус Алиса",
-          "thumb": "img/donskaya/work2-400.webp",
-          "medium": "img/donskaya/work2-800.webp",
-          "full": "img/donskaya/work2-1600.webp",
-          "w": 1003,
-          "h": 1280
-        },
-        {
-          "title": "Маяк, Погромский Марк",
-          "thumb": "img/donskaya/work3-400.webp",
-          "medium": "img/donskaya/work3-800.webp",
-          "full": "img/donskaya/work3-1600.webp",
-          "w": 1018,
-          "h": 1280
-        },
-        {
-          "title": "Домик в горах, Захаров Егор",
-          "thumb": "img/donskaya/work4-400.webp",
-          "medium": "img/donskaya/work4-800.webp",
-          "full": "img/donskaya/work4-1600.webp",
-          "w": 960,
-          "h": 1280
-        },
-        {
-          "title": "Лада, Кузьменко Максим",
-          "thumb": "img/donskaya/work5-400.webp",
-          "medium": "img/donskaya/work5-800.webp",
-          "full": "img/donskaya/work5-1600.webp",
-          "w": 960,
-          "h": 1280
-        },
-        {
-          "title": "Лиса Иванова Алина",
-          "thumb": "img/donskaya/work6-400.webp",
-          "medium": "img/donskaya/work6-800.webp",
-          "full": "img/donskaya/work6-1600.webp",
-          "w": 794,
-          "h": 990
-        }
-      ],
-      "order": 57,
-      "section": "art-salon"
+      "order": 61,
+      "section": "art-salon",
+      "stand": "А09"
     },
     {
       "id": "motornaya",
@@ -3010,8 +3196,9 @@
           "h": 1599
         }
       ],
-      "order": 58,
-      "section": "art-salon"
+      "order": 62,
+      "section": "art-salon",
+      "stand": "Р05"
     },
     {
       "id": "murashkina",
@@ -3054,8 +3241,9 @@
           "h": 1440
         }
       ],
-      "order": 59,
-      "section": "art-salon"
+      "order": 63,
+      "section": "art-salon",
+      "stand": "Ж11"
     },
     {
       "id": "nalbandyan",
@@ -3106,8 +3294,9 @@
           "h": 2160
         }
       ],
-      "order": 60,
-      "section": "art-salon"
+      "order": 64,
+      "section": "art-salon",
+      "stand": "Е08"
     },
     {
       "id": "netrebskaya",
@@ -3139,8 +3328,9 @@
           "h": 2207
         }
       ],
-      "order": 61,
-      "section": "art-salon"
+      "order": 65,
+      "section": "art-salon",
+      "stand": "М04"
     },
     {
       "id": "novikov",
@@ -3175,60 +3365,9 @@
           "h": 904
         }
       ],
-      "order": 62,
-      "section": "art-salon"
-    },
-    {
-      "id": "novikov2",
-      "name": "Художественная мастерская «Экспозиция»",
-      "city": "Ростов-на-Дону",
-      "bio": "Приглашаем посетить нашу галерею на пр. Кировском, 55. Художественная галерея существует 15 лет на арт-рынке Ростова-на-Дону. За это время было проведено более 100 выставок. Мы экспонируем работы известных художников Дона, а также отечественных мастеров живописи, графики, прикладного творчества. Отдаем предпочтение советской школе живописи. Последнее время наша экспозиция пополнилась современной живописью в разнообразной стилистике мастеров мирового уровня и различных художественных направлений.",
-      "links": [],
-      "avatar": "img/novikov2/avatar.webp",
-      "works": [
-        {
-          "title": "",
-          "thumb": "img/novikov2/work1-400.webp",
-          "medium": "img/novikov2/work1-800.webp",
-          "full": "img/novikov2/work1-1600.webp",
-          "w": 2481,
-          "h": 2631
-        },
-        {
-          "title": "",
-          "thumb": "img/novikov2/work2-400.webp",
-          "medium": "img/novikov2/work2-800.webp",
-          "full": "img/novikov2/work2-1600.webp",
-          "w": 2549,
-          "h": 1990
-        },
-        {
-          "title": "",
-          "thumb": "img/novikov2/work3-400.webp",
-          "medium": "img/novikov2/work3-800.webp",
-          "full": "img/novikov2/work3-1600.webp",
-          "w": 2765,
-          "h": 3583
-        },
-        {
-          "title": "",
-          "thumb": "img/novikov2/work4-400.webp",
-          "medium": "img/novikov2/work4-800.webp",
-          "full": "img/novikov2/work4-1600.webp",
-          "w": 2645,
-          "h": 2574
-        },
-        {
-          "title": "",
-          "thumb": "img/novikov2/work5-400.webp",
-          "medium": "img/novikov2/work5-800.webp",
-          "full": "img/novikov2/work5-1600.webp",
-          "w": 2781,
-          "h": 3452
-        }
-      ],
-      "order": 63,
-      "section": "art-salon"
+      "order": 66,
+      "section": "art-salon",
+      "stand": "М08"
     },
     {
       "id": "ovchinnikova",
@@ -3271,8 +3410,9 @@
           "h": 2574
         }
       ],
-      "order": 64,
-      "section": "art-salon"
+      "order": 67,
+      "section": "art-salon",
+      "stand": "Е05"
     },
     {
       "id": "oganesyan",
@@ -3315,8 +3455,9 @@
           "h": 1152
         }
       ],
-      "order": 65,
-      "section": "art-salon"
+      "order": 68,
+      "section": "art-salon",
+      "stand": "А07"
     },
     {
       "id": "pavlenko",
@@ -3351,60 +3492,9 @@
           "h": 607
         }
       ],
-      "order": 66,
-      "section": "art-salon"
-    },
-    {
-      "id": "pashkova",
-      "name": "Эля Пашкова",
-      "city": "Ростов-на-Дону",
-      "bio": "Художник и практикующий психолог (арт-терапевт, сказкотерапевт, нейропсихолог). Родилась в 1981 г. в г. Ростове-на-Дону. Увлёкшись психоанализом, начала создавать картины, воплощающие внутренний мир автора. Профессиональный путь определил уникальный подход к живописи. Творчество Пашковой — синтез психоанализа и художественного выражения.\n\nРаботы представлены в частных коллекциях России, Италии, Израиля и других стран.",
-      "links": [],
-      "avatar": "img/pashkova/avatar.webp",
-      "works": [
-        {
-          "title": "",
-          "thumb": "img/pashkova/work1-400.webp",
-          "medium": "img/pashkova/work1-800.webp",
-          "full": "img/pashkova/work1-1600.webp",
-          "w": 2303,
-          "h": 2731
-        },
-        {
-          "title": "",
-          "thumb": "img/pashkova/work2-400.webp",
-          "medium": "img/pashkova/work2-800.webp",
-          "full": "img/pashkova/work2-1600.webp",
-          "w": 3060,
-          "h": 4080
-        },
-        {
-          "title": "",
-          "thumb": "img/pashkova/work3-400.webp",
-          "medium": "img/pashkova/work3-800.webp",
-          "full": "img/pashkova/work3-1600.webp",
-          "w": 2964,
-          "h": 1845
-        },
-        {
-          "title": "",
-          "thumb": "img/pashkova/work4-400.webp",
-          "medium": "img/pashkova/work4-800.webp",
-          "full": "img/pashkova/work4-1600.webp",
-          "w": 661,
-          "h": 1015
-        },
-        {
-          "title": "",
-          "thumb": "img/pashkova/work5-400.webp",
-          "medium": "img/pashkova/work5-800.webp",
-          "full": "img/pashkova/work5-1600.webp",
-          "w": 1682,
-          "h": 2560
-        }
-      ],
-      "order": 67,
-      "section": "art-salon"
+      "order": 69,
+      "section": "art-salon",
+      "stand": "М07"
     },
     {
       "id": "penzenko",
@@ -3456,14 +3546,15 @@
           "h": 937
         }
       ],
-      "order": 68,
-      "section": "art-salon"
+      "order": 70,
+      "section": "art-salon",
+      "stand": "Ж05/1"
     },
     {
       "id": "perevoznyuk",
       "name": "Перевознюк Ольга Алексеевна",
       "city": "Ростов-на-Дону",
-      "bio": "",
+      "bio": "Художник из Ростова-на-Дону, участник экспозиции «Арт-салон» выставки-продажи предметов искусства «Арт-Ростов».",
       "links": [],
       "avatar": "img/perevoznyuk/avatar.webp",
       "works": [
@@ -3508,7 +3599,7 @@
           "h": 941
         }
       ],
-      "order": 69,
+      "order": 71,
       "section": "art-salon"
     },
     {
@@ -3581,8 +3672,9 @@
           "h": 5040
         }
       ],
-      "order": 70,
-      "section": "art-salon"
+      "order": 72,
+      "section": "art-salon",
+      "stand": "Т21"
     },
     {
       "id": "poltorak",
@@ -3617,8 +3709,9 @@
           "h": 463
         }
       ],
-      "order": 71,
-      "section": "art-salon"
+      "order": 73,
+      "section": "art-salon",
+      "stand": "М07"
     },
     {
       "id": "potapenko",
@@ -3682,8 +3775,9 @@
           "h": 1280
         }
       ],
-      "order": 72,
-      "section": "art-salon"
+      "order": 74,
+      "section": "art-salon",
+      "stand": "Л04"
     },
     {
       "id": "potapov",
@@ -3726,8 +3820,9 @@
           "h": 3244
         }
       ],
-      "order": 73,
-      "section": "art-salon"
+      "order": 75,
+      "section": "art-salon",
+      "stand": "А08 К04"
     },
     {
       "id": "potapova",
@@ -3762,8 +3857,9 @@
           "h": 4134
         }
       ],
-      "order": 74,
-      "section": "art-salon"
+      "order": 76,
+      "section": "art-salon",
+      "stand": "А08 К04"
     },
     {
       "id": "prokopev",
@@ -3814,8 +3910,9 @@
           "h": 699
         }
       ],
-      "order": 75,
-      "section": "art-salon"
+      "order": 77,
+      "section": "art-salon",
+      "stand": "А05"
     },
     {
       "id": "pryadev",
@@ -3866,7 +3963,73 @@
           "h": 1519
         }
       ],
-      "order": 76,
+      "order": 78,
+      "section": "art-salon",
+      "stand": "В05"
+    },
+    {
+      "id": "purkua",
+      "name": "Арт студия «Пуркуа Па»",
+      "city": "Ростов-на-Дону",
+      "bio": "Порядка 30 лет мы работаем с векторной технической графикой. Второй год мы создаем многоцветные художественные эстампы в технике сериграфии. Наши работы созданы без использования градиентной заливки и растра (в том числе стохастического). Особенность технологии позволяет изготавливать эстампы, ценность которых подтверждена музеями и галереями.",
+      "links": [
+        {
+          "label": "Сайт",
+          "url": "https://fursenko.ru"
+        }
+      ],
+      "avatar": "img/purkua/work1-400.webp",
+      "works": [
+        {
+          "title": "",
+          "thumb": "img/purkua/work2-400.webp",
+          "medium": "img/purkua/work2-800.webp",
+          "full": "img/purkua/work2-1600.webp",
+          "w": 2736,
+          "h": 3648
+        },
+        {
+          "title": "",
+          "thumb": "img/purkua/work3-400.webp",
+          "medium": "img/purkua/work3-800.webp",
+          "full": "img/purkua/work3-1600.webp",
+          "w": 2736,
+          "h": 3648
+        },
+        {
+          "title": "",
+          "thumb": "img/purkua/work4-400.webp",
+          "medium": "img/purkua/work4-800.webp",
+          "full": "img/purkua/work4-1600.webp",
+          "w": 2736,
+          "h": 3648
+        },
+        {
+          "title": "Маяк",
+          "thumb": "img/purkua/work5-400.webp",
+          "medium": "img/purkua/work5-800.webp",
+          "full": "img/purkua/work5-1600.webp",
+          "w": 10080,
+          "h": 12900
+        },
+        {
+          "title": "Натюрморт с магнолиями",
+          "thumb": "img/purkua/work6-400.webp",
+          "medium": "img/purkua/work6-800.webp",
+          "full": "img/purkua/work6-1600.webp",
+          "w": 11400,
+          "h": 8550
+        },
+        {
+          "title": "",
+          "thumb": "img/purkua/work7-400.webp",
+          "medium": "img/purkua/work7-800.webp",
+          "full": "img/purkua/work7-1600.webp",
+          "w": 2736,
+          "h": 3648
+        }
+      ],
+      "order": 79,
       "section": "art-salon"
     },
     {
@@ -3918,8 +4081,9 @@
           "h": 2796
         }
       ],
-      "order": 77,
-      "section": "art-salon"
+      "order": 80,
+      "section": "art-salon",
+      "stand": "О05"
     },
     {
       "id": "rozhkova",
@@ -3963,8 +4127,9 @@
           "h": 887
         }
       ],
-      "order": 78,
-      "section": "art-salon"
+      "order": 81,
+      "section": "art-salon",
+      "stand": "Е02"
     },
     {
       "id": "ryzhikovna",
@@ -4015,65 +4180,9 @@
           "h": 3459
         }
       ],
-      "order": 79,
-      "section": "art-salon"
-    },
-    {
-      "id": "sakhnova",
-      "name": "Сахнова Ольга Александровна",
-      "city": "Батайск",
-      "bio": "Член союза русских художников.\n\nНесмотря на то, что основная профессия связана со сферой энергетики, всё свободное время я посвящаю творчеству.\n\nЯ люблю писать простые, будничные вещи, чтобы показать, что даже в самом невзрачном на вид предмете есть красота, гармония, энергия, будь то керамическая чашка, старая коряга на берегу реки или улитка, ползущая по стеклянной банке. Мне кажется, что именно такие моменты жизни стоит художникам фиксировать на холстах, чтобы наполнять нашу жизнь красотой и позитивной энергией.\n\nРаботы находятся в частных коллекциях России и Белоруссии.",
-      "links": [
-        {
-          "label": "ВКонтакте",
-          "url": "https://vk.com/sahnova_olga"
-        }
-      ],
-      "avatar": "img/sakhnova/avatar.webp",
-      "works": [
-        {
-          "title": "Пикник на лесной полянке",
-          "thumb": "img/sakhnova/work1-400.webp",
-          "medium": "img/sakhnova/work1-800.webp",
-          "full": "img/sakhnova/work1-1600.webp",
-          "w": 2441,
-          "h": 2992
-        },
-        {
-          "title": "На левом берегу реки",
-          "thumb": "img/sakhnova/work2-400.webp",
-          "medium": "img/sakhnova/work2-800.webp",
-          "full": "img/sakhnova/work2-1600.webp",
-          "w": 2643,
-          "h": 3314
-        },
-        {
-          "title": "Старая коряга",
-          "thumb": "img/sakhnova/work3-400.webp",
-          "medium": "img/sakhnova/work3-800.webp",
-          "full": "img/sakhnova/work3-1600.webp",
-          "w": 963,
-          "h": 1345
-        },
-        {
-          "title": "Ромашки в банке",
-          "thumb": "img/sakhnova/work4-400.webp",
-          "medium": "img/sakhnova/work4-800.webp",
-          "full": "img/sakhnova/work4-1600.webp",
-          "w": 1691,
-          "h": 2320
-        },
-        {
-          "title": "Мост в тумане",
-          "thumb": "img/sakhnova/work5-400.webp",
-          "medium": "img/sakhnova/work5-800.webp",
-          "full": "img/sakhnova/work5-1600.webp",
-          "w": 2453,
-          "h": 3488
-        }
-      ],
-      "order": 80,
-      "section": "art-salon"
+      "order": 82,
+      "section": "art-salon",
+      "stand": "В09"
     },
     {
       "id": "safronova",
@@ -4133,12 +4242,71 @@
           "h": 1280
         }
       ],
-      "order": 81,
-      "section": "art-salon"
+      "order": 83,
+      "section": "art-salon",
+      "stand": "Н03"
+    },
+    {
+      "id": "sakhnova",
+      "name": "Сахнова Ольга Александровна",
+      "city": "Батайск",
+      "bio": "Член союза русских художников.\n\nНесмотря на то, что основная профессия связана со сферой энергетики, всё свободное время я посвящаю творчеству.\n\nЯ люблю писать простые, будничные вещи, чтобы показать, что даже в самом невзрачном на вид предмете есть красота, гармония, энергия, будь то керамическая чашка, старая коряга на берегу реки или улитка, ползущая по стеклянной банке. Мне кажется, что именно такие моменты жизни стоит художникам фиксировать на холстах, чтобы наполнять нашу жизнь красотой и позитивной энергией.\n\nРаботы находятся в частных коллекциях России и Белоруссии.",
+      "links": [
+        {
+          "label": "ВКонтакте",
+          "url": "https://vk.com/sahnova_olga"
+        }
+      ],
+      "avatar": "img/sakhnova/avatar.webp",
+      "works": [
+        {
+          "title": "Пикник на лесной полянке",
+          "thumb": "img/sakhnova/work1-400.webp",
+          "medium": "img/sakhnova/work1-800.webp",
+          "full": "img/sakhnova/work1-1600.webp",
+          "w": 2441,
+          "h": 2992
+        },
+        {
+          "title": "На левом берегу реки",
+          "thumb": "img/sakhnova/work2-400.webp",
+          "medium": "img/sakhnova/work2-800.webp",
+          "full": "img/sakhnova/work2-1600.webp",
+          "w": 2643,
+          "h": 3314
+        },
+        {
+          "title": "Старая коряга",
+          "thumb": "img/sakhnova/work3-400.webp",
+          "medium": "img/sakhnova/work3-800.webp",
+          "full": "img/sakhnova/work3-1600.webp",
+          "w": 963,
+          "h": 1345
+        },
+        {
+          "title": "Ромашки в банке",
+          "thumb": "img/sakhnova/work4-400.webp",
+          "medium": "img/sakhnova/work4-800.webp",
+          "full": "img/sakhnova/work4-1600.webp",
+          "w": 1691,
+          "h": 2320
+        },
+        {
+          "title": "Мост в тумане",
+          "thumb": "img/sakhnova/work5-400.webp",
+          "medium": "img/sakhnova/work5-800.webp",
+          "full": "img/sakhnova/work5-1600.webp",
+          "w": 2453,
+          "h": 3488
+        }
+      ],
+      "order": 84,
+      "section": "art-salon",
+      "stand": "М08"
     },
     {
       "id": "svoff",
-      "name": "Светлана Свофф",
+      "name": "Свофф Светлана",
       "city": "Ростов-на-Дону",
       "bio": "Родилась в 1975 году в Ростовской области. Живописью профессионально занимается с 2022 г. Художник-автодидакт.\n\nОбразование: ветеринарный врач, бухгалтер-аудитор.\n\nЧлен Творческого союза художников России.\n\nПовышает квалификацию в Академии архитектуры и искусств Южного федерального университета.\n\nОснова практики — работа с натуры. В своих работах (пейзаж, портрет, натюрморт) стремится к аутентичному восприятию натуры и живописной достоверности. Дисциплина и постоянный труд — ключевые принципы: в 2023-2024 годах художница провела уникальный челлендж, выходя на пленэр каждый день в течение 366 дней без пропусков. Параллельно с академическим обучением продолжает активно работать на натуре, оттачивая мастерство.\n\nНа формирование художественного почерка значительное влияние оказали занятия под руководством С. А. Брусилова и С. В. Еремина.\n\nУчастница многочисленных международных и региональных выставок. Победитель международных конкурсов. Работы находятся в частных коллекциях в России и за рубежом.",
       "links": [
@@ -4194,8 +4362,9 @@
           "h": 1600
         }
       ],
-      "order": 82,
-      "section": "art-salon"
+      "order": 85,
+      "section": "art-salon",
+      "stand": "Г02"
     },
     {
       "id": "serebryanskaya",
@@ -4246,129 +4415,9 @@
           "h": 2731
         }
       ],
-      "order": 83,
-      "section": "art-salon"
-    },
-    {
-      "id": "solodkiy",
-      "name": "Евгений Солодкий",
-      "city": "Ростов-на-Дону",
-      "bio": "Родился в Саратове в 1963 году, архитектор. С 1987 года - независимый художник, креатор.",
-      "links": [
-        {
-          "label": "ВКонтакте",
-          "url": "https://vk.ru/esolodkiy"
-        }
-      ],
-      "avatar": "img/solodkiy/avatar.webp",
-      "works": [
-        {
-          "title": "",
-          "thumb": "img/solodkiy/work1-400.webp",
-          "medium": "img/solodkiy/work1-800.webp",
-          "full": "img/solodkiy/work1-1600.webp",
-          "w": 2720,
-          "h": 3878
-        },
-        {
-          "title": "",
-          "thumb": "img/solodkiy/work2-400.webp",
-          "medium": "img/solodkiy/work2-800.webp",
-          "full": "img/solodkiy/work2-1600.webp",
-          "w": 2828,
-          "h": 3960
-        },
-        {
-          "title": "",
-          "thumb": "img/solodkiy/work3-400.webp",
-          "medium": "img/solodkiy/work3-800.webp",
-          "full": "img/solodkiy/work3-1600.webp",
-          "w": 2746,
-          "h": 4000
-        },
-        {
-          "title": "",
-          "thumb": "img/solodkiy/work4-400.webp",
-          "medium": "img/solodkiy/work4-800.webp",
-          "full": "img/solodkiy/work4-1600.webp",
-          "w": 2658,
-          "h": 3986
-        }
-      ],
-      "order": 84,
-      "section": "art-salon"
-    },
-    {
-      "id": "petrishina",
-      "name": "Студия «Колорит»",
-      "city": "Ростов-на-Дону",
-      "bio": "Студия изобразительного искусства была образована в 1961 г. во Дворце культуры завода «Ростсельмаш» под руководством известного ростовского художника Келлера П.С. Работы студийцев экспонировались на городских, областных и всесоюзных выставках народного творчества в 70-90-х годах прошлого века в Москве и за рубежом: в Болгарии, Германии, Греции. Более 10 лет студия «Колорит» экспонирует свои работы в Донской государственной публичной библиотеке, а с 2012 г. в «ДонЭкспоцентре».\n\nУчебная программа студии основана на реалистических традициях изобразительного искусства.\n\nС 1976 г. и по настоящее время студией руководит художник Красненко Валентина Ивановна. Добро пожаловать в нашу студию!",
-      "links": [],
-      "avatar": "img/petrishina/avatar.webp",
-      "works": [
-        {
-          "title": "Розы",
-          "thumb": "img/petrishina/work1-400.webp",
-          "medium": "img/petrishina/work1-800.webp",
-          "full": "img/petrishina/work1-1600.webp",
-          "w": 2497,
-          "h": 3614
-        },
-        {
-          "title": "",
-          "thumb": "img/petrishina/work2-400.webp",
-          "medium": "img/petrishina/work2-800.webp",
-          "full": "img/petrishina/work2-1600.webp",
-          "w": 3309,
-          "h": 2680
-        },
-        {
-          "title": "",
-          "thumb": "img/petrishina/work3-400.webp",
-          "medium": "img/petrishina/work3-800.webp",
-          "full": "img/petrishina/work3-1600.webp",
-          "w": 2262,
-          "h": 3108
-        },
-        {
-          "title": "",
-          "thumb": "img/petrishina/work4-400.webp",
-          "medium": "img/petrishina/work4-800.webp",
-          "full": "img/petrishina/work4-1600.webp",
-          "w": 2592,
-          "h": 1936
-        }
-      ],
-      "order": 85,
-      "section": "art-salon"
-    },
-    {
-      "id": "denisova2",
-      "name": "Студия «Ли-Дизайн», Денисова Лидия Михайловна",
-      "city": "Шахты",
-      "bio": "Дизайнер, декоратор, художник, нумеролог. Окончила Ростовский художественно-строительный колледж и Южно-Российский гуманитарный институт (факультет графического дизайна). Более 10 лет работала в рекламе, с 2013 г. занимается декором для праздников.\n\nВ 2017 г. провела персональную выставку «Через призму сознания» в Шахтах. С 2022 г. изучает эзотерику и нумерологию, что повлияло на её творчество. В написании картин, видит способ самовыражения и раскрытия своего творческого потенциала.",
-      "links": [],
-      "avatar": "img/denisova2/avatar.webp",
-      "works": [
-        {
-          "title": "Вселенная вадрат",
-          "thumb": "img/denisova2/work1-400.webp",
-          "medium": "img/denisova2/work1-800.webp",
-          "full": "img/denisova2/work1-1600.webp",
-          "w": 3408,
-          "h": 3592
-        },
-        {
-          "title": "Безликая квадрат",
-          "thumb": "img/denisova2/work2-400.webp",
-          "medium": "img/denisova2/work2-800.webp",
-          "full": "img/denisova2/work2-1600.webp",
-          "w": 3408,
-          "h": 3880
-        }
-      ],
       "order": 86,
-      "section": "art-salon"
+      "section": "art-salon",
+      "stand": "А03"
     },
     {
       "id": "kuptsova",
@@ -4417,7 +4466,8 @@
         }
       ],
       "order": 87,
-      "section": "art-salon"
+      "section": "art-salon",
+      "stand": "У18"
     },
     {
       "id": "imanova",
@@ -4474,7 +4524,8 @@
         }
       ],
       "order": 88,
-      "section": "art-salon"
+      "section": "art-salon",
+      "stand": "И05"
     },
     {
       "id": "talko",
@@ -4523,48 +4574,8 @@
         }
       ],
       "order": 89,
-      "section": "art-salon"
-    },
-    {
-      "id": "tarasova",
-      "name": "Евгения Алексеевна Тарасова",
-      "city": "Самара",
-      "bio": "Живописец и график, член ВТОО «Союз художников России».\nОбразование\n\n1994 г.: СХУ им.К.Петрова-Водкина\n\n1999 г.: СамГПУ.\nКартины хранятся в Самарском областном художественном музее и частных коллекциях по всему миру.\n2021 г., 2025 г. победитель регионального художественного конкурса «Премия им. К.П. Головкина» 1 место в номинации «Традиционное искусство».\n\nХудожник предлагает зрителю собственную интерпретацию реальности, наполненную любовью к пейзажу и вниманием к деталям. Картины написаны на пленэрах. Именно здесь родилось название \"Об одном и том же по-разному\". Зачастую художник стоит на горной вершине или штормовом берегу и работает в суровых условиях. Но также — это наслаждение красотой природы и хорошей ласковой погодой. Настоящее чудо пленэриста - погрузить зрителя в те же впечатления.",
-      "links": [
-        {
-          "label": "ВКонтакте",
-          "url": "https://vk.com/evatarasoff"
-        }
-      ],
-      "avatar": "img/tarasova/avatar.webp",
-      "works": [
-        {
-          "title": "",
-          "thumb": "img/tarasova/work1-400.webp",
-          "medium": "img/tarasova/work1-800.webp",
-          "full": "img/tarasova/work1-1600.webp",
-          "w": 3904,
-          "h": 2676
-        },
-        {
-          "title": "Миг лета 90 75 см холст акрил",
-          "thumb": "img/tarasova/work2-400.webp",
-          "medium": "img/tarasova/work2-800.webp",
-          "full": "img/tarasova/work2-1600.webp",
-          "w": 3096,
-          "h": 3876
-        },
-        {
-          "title": "Удачный улов 100 100 см холст аерил",
-          "thumb": "img/tarasova/work3-400.webp",
-          "medium": "img/tarasova/work3-800.webp",
-          "full": "img/tarasova/work3-1600.webp",
-          "w": 850,
-          "h": 870
-        }
-      ],
-      "order": 90,
-      "section": "art-salon"
+      "section": "art-salon",
+      "stand": "О03"
     },
     {
       "id": "tatulova",
@@ -4616,8 +4627,9 @@
           "h": 1667
         }
       ],
-      "order": 91,
-      "section": "art-salon"
+      "order": 90,
+      "section": "art-salon",
+      "stand": "О07"
     },
     {
       "id": "nikonova",
@@ -4669,8 +4681,9 @@
           "h": 1914
         }
       ],
-      "order": 92,
-      "section": "art-salon"
+      "order": 91,
+      "section": "art-salon",
+      "stand": "М01"
     },
     {
       "id": "telelyukhina",
@@ -4713,8 +4726,9 @@
           "h": 1249
         }
       ],
-      "order": 93,
-      "section": "art-salon"
+      "order": 92,
+      "section": "art-salon",
+      "stand": "Б07"
     },
     {
       "id": "timchenko",
@@ -4781,12 +4795,13 @@
           "h": 1183
         }
       ],
-      "order": 94,
-      "section": "art-salon"
+      "order": 93,
+      "section": "art-salon",
+      "stand": "А22"
     },
     {
       "id": "tretyakov",
-      "name": "Роман Павлович Третьяков",
+      "name": "Третьяков Роман Павлович",
       "city": "Керчь",
       "bio": "Заслуженный художник Крыма. Современный импрессионист, вдохновленный морем и природой Крыма.\n\nЧлен ВТОО «Союз художников России».\n\nЛауреат международного Фонда «Культурное достояние».\n\n2012 – Медаль «За мастерство» от международного Фонда «Культурное достояние».\n2013 – Статуэтка «Золотой грифон» в номинации «Человек года».\n\nРаботы хранятся в музеях России и Европы, включая Музей Мирового океана (Калининград), Картинную галерею Айвазовского (Феодосия), музей-заповедник «Абрамцево» и архив города Бад-Берки (Германия).\n\nНа выставке представлены этюды и картины, написанные с натуры в разное время года и суток в рамках проекта «Об одном и том же - по-разному». Каждый этюд с тем или иным уголком Крыма написан в манере импрессионизма, и в нем заложена энергия света и радости.",
       "links": [
@@ -4822,8 +4837,9 @@
           "h": 1553
         }
       ],
-      "order": 95,
-      "section": "art-salon"
+      "order": 94,
+      "section": "art-salon",
+      "stand": "З01"
     },
     {
       "id": "trofimova",
@@ -4895,41 +4911,13 @@
           "h": 1714
         }
       ],
-      "order": 96,
-      "section": "art-salon"
-    },
-    {
-      "id": "turanova",
-      "name": "Татьяна Туранова",
-      "city": "Санкт-Петербург",
-      "bio": "Пишу маслом в жанрах: цветочная живопись, фотореализм, анималистика, пейзажи.\nМоя живопись неразрывно связана с цветами, которые я вырастила сама. Они - живые музы, с которыми меня связывают истории борьбы и заботы. Ухаживая за ними, я убедилась, что настоящее чудо требует времени и готовности преодолевать трудности. Мои усилия, приложенные душой и руками, превращают обычный цветок в источник большой радости и вдохновения для моих холстов.\nЭти впечатления, эмоции, переживания, любовь я переношу на свои полотна.\nВ этой красоте я нахожу свой покой, гармонию и силу.",
-      "links": [
-        {
-          "label": "Сайт",
-          "url": "https://turtatvic-art.tilda.ws"
-        },
-        {
-          "label": "ВКонтакте",
-          "url": "https://vk.com/turanova_art"
-        }
-      ],
-      "avatar": "img/turanova/avatar.webp",
-      "works": [
-        {
-          "title": "Розовая мечта. Холст 100х80, масло",
-          "thumb": "img/turanova/work1-400.webp",
-          "medium": "img/turanova/work1-800.webp",
-          "full": "img/turanova/work1-1600.webp",
-          "w": 1280,
-          "h": 1032
-        }
-      ],
-      "order": 97,
-      "section": "art-salon"
+      "order": 95,
+      "section": "art-salon",
+      "stand": "Б01"
     },
     {
       "id": "tur",
-      "name": "Наталья Тур",
+      "name": "Тур Наталья Геннадьевна",
       "city": "Санкт-Петербург",
       "bio": "Родилась на севере России (г. Мончегорск) в семье учителей, там же начала обучаться рисунку и живописи, затем переехала в г. Санкт-Петербург.\n\nОбразование\n\nХудожественное училище им.В.Серова в г. Санкт-Петербург\n\n2001 - Санкт-Петербургская Академия Художеств (отделение станковой живописи, мастерская С. Кичко)\n\nВыставочные проекты\n1999 - выставка на пл. Бастилии (Париж)\n2004 - участник выставки Art-New-York (США)\n2014 - персональная выставка в Союзе Художников (Санкт-Петербург)\n2014 - выставочное турне по РФ (Уренгой-Алма-Аты, Москва-Краснодар)\n2017 - персональная выставка в Союзе Художников (Санкт-Петербург)\n2023 - выставка “Игрушки и время” в Палате Ремёсел (Санкт-Петербург)\n2024 - участник выставки Art-Мир (Нижний Новгород)\n2025 - участник выставки Art-Мир (Нижний Новгород)\n\nС 2005 г. - член Союза Художников России\nС 2006 г. - владелица галереи в Санкт-Петербурге\nПроводит передвижные выставки в России (Пермь, Екатеринбург, Новосибирск)\nРаботы находятся в частных собраниях в России, Франции, Великобритании, Голландии, США\nДиапазон творчества - натюрморты, пейзажи, портреты, жанровые композиции.",
       "links": [
@@ -4965,8 +4953,39 @@
           "h": 1333
         }
       ],
-      "order": 98,
-      "section": "art-salon"
+      "order": 96,
+      "section": "art-salon",
+      "stand": "Б02"
+    },
+    {
+      "id": "turanova",
+      "name": "Туранова Татьяна Викторовна",
+      "city": "Санкт-Петербург",
+      "bio": "Пишу маслом в жанрах: цветочная живопись, фотореализм, анималистика, пейзажи.\nМоя живопись неразрывно связана с цветами, которые я вырастила сама. Они - живые музы, с которыми меня связывают истории борьбы и заботы. Ухаживая за ними, я убедилась, что настоящее чудо требует времени и готовности преодолевать трудности. Мои усилия, приложенные душой и руками, превращают обычный цветок в источник большой радости и вдохновения для моих холстов.\nЭти впечатления, эмоции, переживания, любовь я переношу на свои полотна.\nВ этой красоте я нахожу свой покой, гармонию и силу.",
+      "links": [
+        {
+          "label": "Сайт",
+          "url": "https://turtatvic-art.tilda.ws"
+        },
+        {
+          "label": "ВКонтакте",
+          "url": "https://vk.com/turanova_art"
+        }
+      ],
+      "avatar": "img/turanova/avatar.webp",
+      "works": [
+        {
+          "title": "Розовая мечта. Холст 100х80, масло",
+          "thumb": "img/turanova/work1-400.webp",
+          "medium": "img/turanova/work1-800.webp",
+          "full": "img/turanova/work1-1600.webp",
+          "w": 1280,
+          "h": 1032
+        }
+      ],
+      "order": 97,
+      "section": "art-salon",
+      "stand": "Е02"
     },
     {
       "id": "filippova",
@@ -5014,8 +5033,9 @@
           "h": 1975
         }
       ],
-      "order": 99,
-      "section": "art-salon"
+      "order": 98,
+      "section": "art-salon",
+      "stand": "Е06 Е07"
     },
     {
       "id": "fishman",
@@ -5079,8 +5099,9 @@
           "h": 2501
         }
       ],
-      "order": 100,
-      "section": "art-salon"
+      "order": 99,
+      "section": "art-salon",
+      "stand": "Ж07"
     },
     {
       "id": "frolov",
@@ -5140,8 +5161,9 @@
           "h": 1280
         }
       ],
-      "order": 101,
-      "section": "art-salon"
+      "order": 100,
+      "section": "art-salon",
+      "stand": "Ж01"
     },
     {
       "id": "khabovets",
@@ -5184,8 +5206,9 @@
           "h": 2935
         }
       ],
-      "order": 102,
-      "section": "art-salon"
+      "order": 101,
+      "section": "art-salon",
+      "stand": "М10"
     },
     {
       "id": "khateeva",
@@ -5241,8 +5264,9 @@
           "h": 1920
         }
       ],
-      "order": 103,
-      "section": "art-salon"
+      "order": 102,
+      "section": "art-salon",
+      "stand": "С04"
     },
     {
       "id": "khmelyanok",
@@ -5285,52 +5309,9 @@
           "h": 579
         }
       ],
-      "order": 104,
-      "section": "art-salon"
-    },
-    {
-      "id": "prikolotina",
-      "name": "Художественная студия «ЗЕВС арт», Приколотина Екатерина Леонидовна",
-      "city": "Шахты",
-      "bio": "ул. Шевченко 141, оф. 12\n\nМоя живопись - отражение внутреннего мира через глубокую связь с душой. Это своего рода зеркало, передающее чувства, эмоции, мысли. Через краски я показываю свою точку зрения на мир и создаю пространство для размышлений. Искусство живописи позволяет мне выразить то, что не передать словами.",
-      "links": [],
-      "avatar": "img/prikolotina/avatar.webp",
-      "works": [
-        {
-          "title": "",
-          "thumb": "img/prikolotina/work1-400.webp",
-          "medium": "img/prikolotina/work1-800.webp",
-          "full": "img/prikolotina/work1-1600.webp",
-          "w": 4222,
-          "h": 5742
-        },
-        {
-          "title": "",
-          "thumb": "img/prikolotina/work2-400.webp",
-          "medium": "img/prikolotina/work2-800.webp",
-          "full": "img/prikolotina/work2-1600.webp",
-          "w": 4786,
-          "h": 5694
-        },
-        {
-          "title": "",
-          "thumb": "img/prikolotina/work3-400.webp",
-          "medium": "img/prikolotina/work3-800.webp",
-          "full": "img/prikolotina/work3-1600.webp",
-          "w": 1662,
-          "h": 2231
-        },
-        {
-          "title": "",
-          "thumb": "img/prikolotina/work4-400.webp",
-          "medium": "img/prikolotina/work4-800.webp",
-          "full": "img/prikolotina/work4-1600.webp",
-          "w": 581,
-          "h": 776
-        }
-      ],
-      "order": 105,
-      "section": "art-salon"
+      "order": 103,
+      "section": "art-salon",
+      "stand": "А20"
     },
     {
       "id": "tsygankov",
@@ -5365,12 +5346,13 @@
           "h": 1280
         }
       ],
-      "order": 106,
-      "section": "art-salon"
+      "order": 104,
+      "section": "art-salon",
+      "stand": "А06"
     },
     {
       "id": "chalaya",
-      "name": "Светлана Чалая",
+      "name": "Чалая Светлана Васильевна",
       "city": "Ростов-на-Дону",
       "bio": "Более 8 лет создаю картины. Каждая картина - не просто элемент декора, а яркий акцент, который вступает в диалог с пространством. Пишу только по внутреннему импульсу, когда хочется уединиться с искусством и вложить чувства в холст. Для меня это момент, где забываю о суете и растворяюсь в процессе. В будни я перевоплощаюсь в юриста: руковожу юридическим направлением бизнеса и защищаю интересы доверителей.\nМои картины находят отклик в сердцах других людей: украшают интерьеры известных лиц, находятся в частных коллекциях - в г. Краснодар, г. Москва, г. Ростов-на-Дону.",
       "links": [],
@@ -5409,8 +5391,9 @@
           "h": 2817
         }
       ],
-      "order": 107,
-      "section": "art-salon"
+      "order": 105,
+      "section": "art-salon",
+      "stand": "периметр"
     },
     {
       "id": "chernoivan",
@@ -5462,8 +5445,9 @@
           "h": 1200
         }
       ],
-      "order": 108,
-      "section": "art-salon"
+      "order": 106,
+      "section": "art-salon",
+      "stand": "П01"
     },
     {
       "id": "shagina",
@@ -5511,8 +5495,9 @@
           "h": 960
         }
       ],
-      "order": 109,
-      "section": "art-salon"
+      "order": 107,
+      "section": "art-salon",
+      "stand": "Ж06"
     },
     {
       "id": "minaeva",
@@ -5560,8 +5545,9 @@
           "h": 640
         }
       ],
-      "order": 110,
-      "section": "art-salon"
+      "order": 108,
+      "section": "art-salon",
+      "stand": "О04"
     },
     {
       "id": "shitova",
@@ -5605,8 +5591,9 @@
           "h": 6313
         }
       ],
-      "order": 111,
-      "section": "art-salon"
+      "order": 109,
+      "section": "art-salon",
+      "stand": "М08"
     },
     {
       "id": "shlyapina",
@@ -5694,7 +5681,7 @@
           "h": 1024
         }
       ],
-      "order": 112,
+      "order": 110,
       "section": "art-salon"
     },
     {
@@ -5743,8 +5730,115 @@
           "h": 1611
         }
       ],
+      "order": 111,
+      "section": "art-salon",
+      "stand": "В02"
+    },
+    {
+      "id": "novikov2",
+      "name": "Художественная мастерская «Экспозиция»",
+      "city": "Ростов-на-Дону",
+      "bio": "Приглашаем посетить нашу галерею на пр. Кировском, 55. Художественная галерея существует 15 лет на арт-рынке Ростова-на-Дону. За это время было проведено более 100 выставок. Мы экспонируем работы известных художников Дона, а также отечественных мастеров живописи, графики, прикладного творчества. Отдаем предпочтение советской школе живописи. Последнее время наша экспозиция пополнилась современной живописью в разнообразной стилистике мастеров мирового уровня и различных художественных направлений.",
+      "links": [],
+      "avatar": "img/novikov2/avatar.webp",
+      "works": [
+        {
+          "title": "",
+          "thumb": "img/novikov2/work1-400.webp",
+          "medium": "img/novikov2/work1-800.webp",
+          "full": "img/novikov2/work1-1600.webp",
+          "w": 2481,
+          "h": 2631
+        },
+        {
+          "title": "",
+          "thumb": "img/novikov2/work2-400.webp",
+          "medium": "img/novikov2/work2-800.webp",
+          "full": "img/novikov2/work2-1600.webp",
+          "w": 2549,
+          "h": 1990
+        },
+        {
+          "title": "",
+          "thumb": "img/novikov2/work3-400.webp",
+          "medium": "img/novikov2/work3-800.webp",
+          "full": "img/novikov2/work3-1600.webp",
+          "w": 2765,
+          "h": 3583
+        },
+        {
+          "title": "",
+          "thumb": "img/novikov2/work4-400.webp",
+          "medium": "img/novikov2/work4-800.webp",
+          "full": "img/novikov2/work4-1600.webp",
+          "w": 2645,
+          "h": 2574
+        },
+        {
+          "title": "",
+          "thumb": "img/novikov2/work5-400.webp",
+          "medium": "img/novikov2/work5-800.webp",
+          "full": "img/novikov2/work5-1600.webp",
+          "w": 2781,
+          "h": 3452
+        }
+      ],
+      "order": 112,
+      "section": "art-salon",
+      "stand": "Е10 Е11"
+    },
+    {
+      "id": "pashkova",
+      "name": "Эля Пашкова",
+      "city": "Ростов-на-Дону",
+      "bio": "Художник и практикующий психолог (арт-терапевт, сказкотерапевт, нейропсихолог). Родилась в 1981 г. в г. Ростове-на-Дону. Увлёкшись психоанализом, начала создавать картины, воплощающие внутренний мир автора. Профессиональный путь определил уникальный подход к живописи. Творчество Пашковой — синтез психоанализа и художественного выражения.\n\nРаботы представлены в частных коллекциях России, Италии, Израиля и других стран.",
+      "links": [],
+      "avatar": "img/pashkova/avatar.webp",
+      "works": [
+        {
+          "title": "",
+          "thumb": "img/pashkova/work1-400.webp",
+          "medium": "img/pashkova/work1-800.webp",
+          "full": "img/pashkova/work1-1600.webp",
+          "w": 2303,
+          "h": 2731
+        },
+        {
+          "title": "",
+          "thumb": "img/pashkova/work2-400.webp",
+          "medium": "img/pashkova/work2-800.webp",
+          "full": "img/pashkova/work2-1600.webp",
+          "w": 3060,
+          "h": 4080
+        },
+        {
+          "title": "",
+          "thumb": "img/pashkova/work3-400.webp",
+          "medium": "img/pashkova/work3-800.webp",
+          "full": "img/pashkova/work3-1600.webp",
+          "w": 2964,
+          "h": 1845
+        },
+        {
+          "title": "",
+          "thumb": "img/pashkova/work4-400.webp",
+          "medium": "img/pashkova/work4-800.webp",
+          "full": "img/pashkova/work4-1600.webp",
+          "w": 661,
+          "h": 1015
+        },
+        {
+          "title": "",
+          "thumb": "img/pashkova/work5-400.webp",
+          "medium": "img/pashkova/work5-800.webp",
+          "full": "img/pashkova/work5-1600.webp",
+          "w": 1682,
+          "h": 2560
+        }
+      ],
       "order": 113,
-      "section": "art-salon"
+      "section": "art-salon",
+      "stand": "Р02"
     },
     {
       "id": "yakovleva",
@@ -5793,26 +5887,11 @@
           "full": "img/yakovleva/work5-1600.webp",
           "w": 1200,
           "h": 1600
-        },
-        {
-          "title": "",
-          "thumb": "img/yakovleva/work6-400.webp",
-          "medium": "img/yakovleva/work6-800.webp",
-          "full": "img/yakovleva/work6-1600.webp",
-          "w": 944,
-          "h": 1009
-        },
-        {
-          "title": "",
-          "thumb": "img/yakovleva/work7-400.webp",
-          "medium": "img/yakovleva/work7-800.webp",
-          "full": "img/yakovleva/work7-1600.webp",
-          "w": 1280,
-          "h": 488
         }
       ],
       "order": 114,
-      "section": "art-salon"
+      "section": "art-salon",
+      "stand": "Р06"
     },
     {
       "id": "yakovleva2",
@@ -5861,165 +5940,61 @@
         }
       ],
       "order": 115,
-      "section": "art-salon"
+      "section": "art-salon",
+      "stand": "Е04"
     },
     {
-      "id": "11",
-      "name": "ГАЛЕРЕЯ 1+1",
-      "city": "Таруса",
-      "bio": "Арт пространство «ГАЛЕРЕЯ 1+1» представляет художников Ирика Мусина и Лану Мусину-Медвецкую.\n\nИскусство всегда было зеркалом, отражающим не только внешние атрибуты времени, но и внутренний мир человека. В своих работах, художники рассуждают на тему природы человека, его порывов и внутренних проживаний.\n\nВ рамках своего художественного диалога Ирик Мусин и Лана Мусина-Медвецкая исследуют эту двойственность, используя различные выразительные средства. Ирик Мусин, известный своей экспрессивной манерой и смелым использованием цвета, погружается в глубины человеческих эмоций. Его полотна — это буйство страстей, тревог и надежд, где каждый мазок кисти словно пульсирует жизнью, отражая хаос и гармонию внутреннего мира. Художник не боится обнажать самые потаенные уголки человеческой души, заставляя зрителя задуматься о своей собственной природе, о тех силах, что движут нами, порой оставаясь незамеченными.\n\nЛана Мусина-Медвецкая, напротив, привносит в это исследование более тонкое, медитативное звучание. Её работы отличаются филигранной техникой, вниманием к деталям и завораживающей атмосферой. В её произведениях мы видим не столько бурное выражение эмоций, сколько глубокое осмысление человеческого бытия, его хрупкости и уязвимости. Лана исследует связь человека с окружающим миром, с природой, подчеркивая, как внешние формы отражают и формируют внутреннее состояние. Её работы приглашают к созерцанию, к тихому диалогу с самим собой.\n\nСовместное представление на стенде «ГАЛЕРЕЯ 1+1» на ярмарке «Арт Ростов» позволит зрителю ощутить синергию этих двух подходов. Разные по стилю и технике, художники объединены единой идеей — показать многогранность человека, его способность существовать одновременно в материальном и духовном планах.\n\nПредставленные на стенде произведения станут приглашением к исследованию собственных внутренних миров.\n\nМногие работы художников нашли свое место в Государственных музеях России и за рубежом, в частных и корпоративных коллекциях России, Европы, Австралии, Канады и США.",
-      "links": [
-        {
-          "label": "ВКонтакте",
-          "url": "https://vk.com/gallery11"
-        }
-      ],
-      "avatar": "img/11/avatar.webp",
+      "id": "avakumova",
+      "name": "Авакумова Ольга Юрьевна",
+      "city": "Азов",
+      "bio": "Член Профессионального Союза Художников России с 2022г. Пишу профессионально более 5 лет. Окончила онлайн-школу @jivopismaslom г. Санкт-Петербурга в 2021 г., постоянно совершенствую свои навыки. Окончила курсы по поиску авторского стиля в 2023 г. Пишу в стиле реализм, сюрреализм. Любимый жанр - портрет. Любимые материалы - масло, сухая пастель, графика. Пишу портреты на заказ, осваиваю технику текстурных картин. Занимаюсь кастомизацией одежды, сумок, создаю предметы интерьера (ДПИ). Но всё же больше увлекает портрет, люблю изучать лица, писать их в разных техниках и стилях.\n\nЕсть постоянные клиенты, которые любят мои работы за «душу, оригинальность, узнаваемость».\n\nВыхожу на пленэры. Выставлялась несколько раз в Азове, были онлайн выставки в ВК с моим участием с 2022 по 2025 гг.",
+      "links": [],
+      "avatar": "img/avakumova/avatar.webp",
       "works": [
         {
-          "title": "Лана",
-          "thumb": "img/11/work1-400.webp",
-          "medium": "img/11/work1-800.webp",
-          "full": "img/11/work1-1600.webp",
-          "w": 882,
+          "title": "",
+          "thumb": "img/avakumova/work1-400.webp",
+          "medium": "img/avakumova/work1-800.webp",
+          "full": "img/avakumova/work1-1600.webp",
+          "w": 653,
+          "h": 832
+        },
+        {
+          "title": "",
+          "thumb": "img/avakumova/work2-400.webp",
+          "medium": "img/avakumova/work2-800.webp",
+          "full": "img/avakumova/work2-1600.webp",
+          "w": 988,
           "h": 1280
         },
         {
           "title": "",
-          "thumb": "img/11/work2-400.webp",
-          "medium": "img/11/work2-800.webp",
-          "full": "img/11/work2-1600.webp",
-          "w": 2236,
+          "thumb": "img/avakumova/work3-400.webp",
+          "medium": "img/avakumova/work3-800.webp",
+          "full": "img/avakumova/work3-1600.webp",
+          "w": 3072,
+          "h": 4096
+        },
+        {
+          "title": "",
+          "thumb": "img/avakumova/work4-400.webp",
+          "medium": "img/avakumova/work4-800.webp",
+          "full": "img/avakumova/work4-1600.webp",
+          "w": 1261,
           "h": 2560
         },
         {
           "title": "",
-          "thumb": "img/11/work3-400.webp",
-          "medium": "img/11/work3-800.webp",
-          "full": "img/11/work3-1600.webp",
-          "w": 973,
-          "h": 1622
-        },
-        {
-          "title": "",
-          "thumb": "img/11/work4-400.webp",
-          "medium": "img/11/work4-800.webp",
-          "full": "img/11/work4-1600.webp",
-          "w": 1650,
-          "h": 2560
-        },
-        {
-          "title": "",
-          "thumb": "img/11/work5-400.webp",
-          "medium": "img/11/work5-800.webp",
-          "full": "img/11/work5-1600.webp",
-          "w": 769,
-          "h": 672
+          "thumb": "img/avakumova/work5-400.webp",
+          "medium": "img/avakumova/work5-800.webp",
+          "full": "img/avakumova/work5-1600.webp",
+          "w": 1280,
+          "h": 1280
         }
       ],
       "order": 116,
-      "section": "galerei"
-    },
-    {
-      "id": "kruglyanskaya",
-      "name": "Круглянская галерея",
-      "city": "Круглое",
-      "bio": "РО, Азовский р-н\n\nТатьяна Пескова — мультидисциплинарная художница. Родилась в Москве. Имеет высшее психологическое образование. В 2008 году обучалась в мастерской С. С. Брюханова, а в 2009 году — в мастерской М. М. Соркина.\n\nХудожественную деятельность начала в начале 2000-х годов. В 2002 году приняла участие в оформлении студенческого спектакля «Сказка про стрельца», создав декорации и костюмы. В 2009 году состоялась первая персональная выставка Татьяны Песковой под названием «Время быть» в галерее на Хохловском переулке в Москве. С этого времени художница активно участвует в групповых выставках, межрегиональных проектах и музейных экспозициях в Москве, Санкт-Петербурге и городах юга России. Среди значимых мероприятий последних лет — выставки «Перед тем, как проснулось утро», «Палимпсест», выставка мастерской М. М. Соркина, межрегиональная выставка АРТ-Ростов, «АзовАРТ», выставка в шахтинском краеведческом музее «Осенняя», проекты творческой группы «На земле Шахтинской», «Женский взгляд» и «Видеть прекрасное».",
-      "links": [],
-      "avatar": "img/kruglyanskaya/avatar.webp",
-      "works": [
-        {
-          "title": "",
-          "thumb": "img/kruglyanskaya/work1-400.webp",
-          "medium": "img/kruglyanskaya/work1-800.webp",
-          "full": "img/kruglyanskaya/work1-1600.webp",
-          "w": 1789,
-          "h": 2457
-        },
-        {
-          "title": "",
-          "thumb": "img/kruglyanskaya/work2-400.webp",
-          "medium": "img/kruglyanskaya/work2-800.webp",
-          "full": "img/kruglyanskaya/work2-1600.webp",
-          "w": 4096,
-          "h": 3072
-        },
-        {
-          "title": "",
-          "thumb": "img/kruglyanskaya/work3-400.webp",
-          "medium": "img/kruglyanskaya/work3-800.webp",
-          "full": "img/kruglyanskaya/work3-1600.webp",
-          "w": 1843,
-          "h": 2457
-        },
-        {
-          "title": "",
-          "thumb": "img/kruglyanskaya/work4-400.webp",
-          "medium": "img/kruglyanskaya/work4-800.webp",
-          "full": "img/kruglyanskaya/work4-1600.webp",
-          "w": 2457,
-          "h": 1843
-        },
-        {
-          "title": "",
-          "thumb": "img/kruglyanskaya/work5-400.webp",
-          "medium": "img/kruglyanskaya/work5-800.webp",
-          "full": "img/kruglyanskaya/work5-1600.webp",
-          "w": 2457,
-          "h": 1843
-        }
-      ],
-      "order": 117,
-      "section": "galerei"
-    },
-    {
-      "id": "kult",
-      "name": "Культ ЭПОХИ",
-      "city": "Ростов-на-Дону",
-      "bio": "«Культ Эпохи» — проект о художниках и событиях, формирующих мир искусства. Наша цель — популяризация современного творчества: от выставок и лекций до интервью с авторами. Мы показываем, как рождаются смыслы, знакомим с новыми именами и делаем актуальное искусство ближе.",
-      "links": [
-        {
-          "label": "ВКонтакте",
-          "url": "https://vk.com/epoch_artclub"
-        }
-      ],
-      "avatar": "img/kult/avatar.webp",
-      "works": [
-        {
-          "title": "",
-          "thumb": "img/kult/work1-400.webp",
-          "medium": "img/kult/work1-800.webp",
-          "full": "img/kult/work1-1600.webp",
-          "w": 1200,
-          "h": 1600
-        },
-        {
-          "title": "",
-          "thumb": "img/kult/work2-400.webp",
-          "medium": "img/kult/work2-800.webp",
-          "full": "img/kult/work2-1600.webp",
-          "w": 2560,
-          "h": 2560
-        },
-        {
-          "title": "",
-          "thumb": "img/kult/work3-400.webp",
-          "medium": "img/kult/work3-800.webp",
-          "full": "img/kult/work3-1600.webp",
-          "w": 1706,
-          "h": 2560
-        },
-        {
-          "title": "",
-          "thumb": "img/kult/work4-400.webp",
-          "medium": "img/kult/work4-800.webp",
-          "full": "img/kult/work4-1600.webp",
-          "w": 1704,
-          "h": 2560
-        }
-      ],
-      "order": 118,
-      "section": "galerei"
+      "section": "galerei",
+      "stand": "М05"
     },
     {
       "id": "stroganova",
@@ -6083,60 +6058,265 @@
           "h": 5906
         }
       ],
-      "order": 119,
-      "section": "galerei"
+      "order": 117,
+      "section": "galerei",
+      "stand": "М05"
     },
     {
-      "id": "avakumova",
-      "name": "Авакумова Ольга Юрьевна",
-      "city": "Азов",
-      "bio": "Член Профессионального Союза Художников России с 2022г. Пишу профессионально более 5 лет. Окончила онлайн-школу @jivopismaslom г. Санкт-Петербурга в 2021 г., постоянно совершенствую свои навыки. Окончила курсы по поиску авторского стиля в 2023 г. Пишу в стиле реализм, сюрреализм. Любимый жанр - портрет. Любимые материалы - масло, сухая пастель, графика. Пишу портреты на заказ, осваиваю технику текстурных картин. Занимаюсь кастомизацией одежды, сумок, создаю предметы интерьера (ДПИ). Но всё же больше увлекает портрет, люблю изучать лица, писать их в разных техниках и стилях.\n\nЕсть постоянные клиенты, которые любят мои работы за «душу, оригинальность, узнаваемость».\n\nВыхожу на пленэры. Выставлялась несколько раз в Азове, были онлайн выставки в ВК с моим участием с 2022 по 2025 гг.",
-      "links": [],
-      "avatar": "img/avakumova/avatar.webp",
+      "id": "kochura",
+      "name": "«АРТ КАЛИНА» творческое сообщество",
+      "city": "Сочи",
+      "bio": "Творческое сообщество художников «АРТ КАЛИНА» создано в 2024г. в городе Сочи. Это креативное объединение художников-единомышленников из разных городов, способствующее культурному развитию и социальному взаимодействию.\n\nУчастники: Калинина Анна, Кочура Инна, Прохорова Инна, Петлай Лилия, Беляускене Наталия.",
+      "links": [
+        {
+          "label": "ВКонтакте",
+          "url": "https://vk.com/kalina_russian"
+        }
+      ],
+      "avatar": "img/kochura/avatar.webp",
       "works": [
         {
-          "title": "",
-          "thumb": "img/avakumova/work1-400.webp",
-          "medium": "img/avakumova/work1-800.webp",
-          "full": "img/avakumova/work1-1600.webp",
-          "w": 653,
-          "h": 832
+          "title": "Кочура Инна",
+          "thumb": "img/kochura/work1-400.webp",
+          "medium": "img/kochura/work1-800.webp",
+          "full": "img/kochura/work1-1600.webp",
+          "w": 630,
+          "h": 784
         },
         {
-          "title": "",
-          "thumb": "img/avakumova/work2-400.webp",
-          "medium": "img/avakumova/work2-800.webp",
-          "full": "img/avakumova/work2-1600.webp",
-          "w": 988,
+          "title": "Петлай Лилия",
+          "thumb": "img/kochura/work2-400.webp",
+          "medium": "img/kochura/work2-800.webp",
+          "full": "img/kochura/work2-1600.webp",
+          "w": 880,
+          "h": 1109
+        },
+        {
+          "title": "Беляускене Наталия",
+          "thumb": "img/kochura/work3-400.webp",
+          "medium": "img/kochura/work3-800.webp",
+          "full": "img/kochura/work3-1600.webp",
+          "w": 634,
+          "h": 1280
+        },
+        {
+          "title": "Калинина Анна",
+          "thumb": "img/kochura/work4-400.webp",
+          "medium": "img/kochura/work4-800.webp",
+          "full": "img/kochura/work4-1600.webp",
+          "w": 999,
+          "h": 1024
+        }
+      ],
+      "order": 118,
+      "section": "galerei",
+      "stand": "З04"
+    },
+    {
+      "id": "11",
+      "name": "ГАЛЕРЕЯ 1+1",
+      "city": "Таруса",
+      "bio": "Арт пространство «ГАЛЕРЕЯ 1+1» представляет художников Ирика Мусина и Лану Мусину-Медвецкую.\n\nИскусство всегда было зеркалом, отражающим не только внешние атрибуты времени, но и внутренний мир человека. В своих работах, художники рассуждают на тему природы человека, его порывов и внутренних проживаний.\n\nВ рамках своего художественного диалога Ирик Мусин и Лана Мусина-Медвецкая исследуют эту двойственность, используя различные выразительные средства. Ирик Мусин, известный своей экспрессивной манерой и смелым использованием цвета, погружается в глубины человеческих эмоций. Его полотна — это буйство страстей, тревог и надежд, где каждый мазок кисти словно пульсирует жизнью, отражая хаос и гармонию внутреннего мира. Художник не боится обнажать самые потаенные уголки человеческой души, заставляя зрителя задуматься о своей собственной природе, о тех силах, что движут нами, порой оставаясь незамеченными.\n\nЛана Мусина-Медвецкая, напротив, привносит в это исследование более тонкое, медитативное звучание. Её работы отличаются филигранной техникой, вниманием к деталям и завораживающей атмосферой. В её произведениях мы видим не столько бурное выражение эмоций, сколько глубокое осмысление человеческого бытия, его хрупкости и уязвимости. Лана исследует связь человека с окружающим миром, с природой, подчеркивая, как внешние формы отражают и формируют внутреннее состояние. Её работы приглашают к созерцанию, к тихому диалогу с самим собой.\n\nСовместное представление на стенде «ГАЛЕРЕЯ 1+1» на ярмарке «Арт Ростов» позволит зрителю ощутить синергию этих двух подходов. Разные по стилю и технике, художники объединены единой идеей — показать многогранность человека, его способность существовать одновременно в материальном и духовном планах.\n\nПредставленные на стенде произведения станут приглашением к исследованию собственных внутренних миров.\n\nМногие работы художников нашли свое место в Государственных музеях России и за рубежом, в частных и корпоративных коллекциях России, Европы, Австралии, Канады и США.",
+      "links": [
+        {
+          "label": "ВКонтакте",
+          "url": "https://vk.com/gallery11"
+        }
+      ],
+      "avatar": "img/11/avatar.webp",
+      "works": [
+        {
+          "title": "Лана",
+          "thumb": "img/11/work1-400.webp",
+          "medium": "img/11/work1-800.webp",
+          "full": "img/11/work1-1600.webp",
+          "w": 882,
           "h": 1280
         },
         {
           "title": "",
-          "thumb": "img/avakumova/work3-400.webp",
-          "medium": "img/avakumova/work3-800.webp",
-          "full": "img/avakumova/work3-1600.webp",
-          "w": 3072,
-          "h": 4096
-        },
-        {
-          "title": "",
-          "thumb": "img/avakumova/work4-400.webp",
-          "medium": "img/avakumova/work4-800.webp",
-          "full": "img/avakumova/work4-1600.webp",
-          "w": 1261,
+          "thumb": "img/11/work2-400.webp",
+          "medium": "img/11/work2-800.webp",
+          "full": "img/11/work2-1600.webp",
+          "w": 2236,
           "h": 2560
         },
         {
           "title": "",
-          "thumb": "img/avakumova/work5-400.webp",
-          "medium": "img/avakumova/work5-800.webp",
-          "full": "img/avakumova/work5-1600.webp",
+          "thumb": "img/11/work3-400.webp",
+          "medium": "img/11/work3-800.webp",
+          "full": "img/11/work3-1600.webp",
+          "w": 973,
+          "h": 1622
+        },
+        {
+          "title": "",
+          "thumb": "img/11/work4-400.webp",
+          "medium": "img/11/work4-800.webp",
+          "full": "img/11/work4-1600.webp",
+          "w": 1650,
+          "h": 2560
+        },
+        {
+          "title": "",
+          "thumb": "img/11/work5-400.webp",
+          "medium": "img/11/work5-800.webp",
+          "full": "img/11/work5-1600.webp",
+          "w": 769,
+          "h": 672
+        }
+      ],
+      "order": 119,
+      "section": "galerei",
+      "stand": "Л01 Л02"
+    },
+    {
+      "id": "goluboy",
+      "name": "«Голубой Горох» творческая группировка",
+      "city": "Республика Крым",
+      "bio": "На весеннем пленэре в апреле 2025-го года, который проходил в живописных местах Крыма. Родилась Творческая Группировка «Голубой горох». Основателями данной группы стали художники: Суксин Сергей, Пашков Дмитрий, Андрей Орлов, Наталья Любчик, Лаврищева Яна, Васильева Ирина, и Латышева Юлия. «Голубой горох» — это отсылка к творчеству художников Голубой Розы. Цветом данной группировки было решено выбрать именно королевский голубой, т.к. именно он чаще всего используется в картинах художников и ассоциируется с южным небом. Форма гороха - сфера, шар. Это геометрическое тело, которое не меняется в перспективе, несет идеальную сбалансированность и в то же время находится в движении. Горох собран в стручок и это имеет отсылку к единению в творчестве и пониманию мира в целом.",
+      "links": [
+        {
+          "label": "Telegram",
+          "url": "https://t.me/goluboy_goroh"
+        }
+      ],
+      "avatar": "img/goluboy/avatar.webp",
+      "works": [
+        {
+          "title": "",
+          "thumb": "img/goluboy/work1-400.webp",
+          "medium": "img/goluboy/work1-800.webp",
+          "full": "img/goluboy/work1-1600.webp",
           "w": 1280,
+          "h": 1280
+        },
+        {
+          "title": "",
+          "thumb": "img/goluboy/work2-400.webp",
+          "medium": "img/goluboy/work2-800.webp",
+          "full": "img/goluboy/work2-1600.webp",
+          "w": 1280,
+          "h": 1279
+        },
+        {
+          "title": "",
+          "thumb": "img/goluboy/work3-400.webp",
+          "medium": "img/goluboy/work3-800.webp",
+          "full": "img/goluboy/work3-1600.webp",
+          "w": 1280,
+          "h": 1260
+        },
+        {
+          "title": "",
+          "thumb": "img/goluboy/work4-400.webp",
+          "medium": "img/goluboy/work4-800.webp",
+          "full": "img/goluboy/work4-1600.webp",
+          "w": 2624,
+          "h": 2679
+        },
+        {
+          "title": "",
+          "thumb": "img/goluboy/work5-400.webp",
+          "medium": "img/goluboy/work5-800.webp",
+          "full": "img/goluboy/work5-1600.webp",
+          "w": 960,
+          "h": 1280
+        },
+        {
+          "title": "",
+          "thumb": "img/goluboy/work6-400.webp",
+          "medium": "img/goluboy/work6-800.webp",
+          "full": "img/goluboy/work6-1600.webp",
+          "w": 2776,
+          "h": 2794
+        },
+        {
+          "title": "",
+          "thumb": "img/goluboy/work7-400.webp",
+          "medium": "img/goluboy/work7-800.webp",
+          "full": "img/goluboy/work7-1600.webp",
+          "w": 1904,
+          "h": 2925
+        },
+        {
+          "title": "",
+          "thumb": "img/goluboy/work8-400.webp",
+          "medium": "img/goluboy/work8-800.webp",
+          "full": "img/goluboy/work8-1600.webp",
+          "w": 1056,
           "h": 1280
         }
       ],
       "order": 120,
-      "section": "galerei"
+      "section": "galerei",
+      "stand": "З07-З10"
+    },
+    {
+      "id": "gorod",
+      "name": "«Город — Сад» творческое объединение",
+      "city": "Ростов-на-Дону",
+      "bio": "Выставка, организованная группой талантливых ростовских художников, представляет собой уникальное художественное пространство, в котором сплетаются разнообразные смыслы и идеи, исследующие взаимосвязь между природой и городской средой.\n\nОсновными темами являются цветы, птицы и городская архитектура — образы, которые, на первый взгляд, могут показаться обыденными, но через призму искусства раскрываются в новом свете.\n\nКаждый художник привносит в экспозицию свою индивидуальность, демонстрируя свое мастерство в использовании различных техник и материалов.\nЗдесь можно увидеть как классические живописные работы, так и современные техники, каждая из которых создает особую атмосферу.\n\nЦветочные композиции передают красоту и хрупкость природы, а образы птиц символизируют свободу и мечты, в то время как городская архитектура отражает сложность и постоянство вне времени.\n\nАвторы: Галина Чикова, Жилина Маргарита, Козлова Елена, Носко Лилия, Попова Анастасия, Склярова Наталья, Текнеджян Александра, Хатламаджиева Ольга, Шляпина Наталия",
+      "links": [
+        {
+          "label": "Сайт",
+          "url": "https://tasha-veeva.ru/gorod-sad"
+        }
+      ],
+      "avatar": "img/gorod/avatar.webp",
+      "works": [
+        {
+          "title": "",
+          "thumb": "img/gorod/work1-400.webp",
+          "medium": "img/gorod/work1-800.webp",
+          "full": "img/gorod/work1-1600.webp",
+          "w": 1280,
+          "h": 854
+        },
+        {
+          "title": "",
+          "thumb": "img/gorod/work2-400.webp",
+          "medium": "img/gorod/work2-800.webp",
+          "full": "img/gorod/work2-1600.webp",
+          "w": 964,
+          "h": 1280
+        },
+        {
+          "title": "",
+          "thumb": "img/gorod/work3-400.webp",
+          "medium": "img/gorod/work3-800.webp",
+          "full": "img/gorod/work3-1600.webp",
+          "w": 864,
+          "h": 1280
+        },
+        {
+          "title": "",
+          "thumb": "img/gorod/work4-400.webp",
+          "medium": "img/gorod/work4-800.webp",
+          "full": "img/gorod/work4-1600.webp",
+          "w": 960,
+          "h": 1280
+        },
+        {
+          "title": "",
+          "thumb": "img/gorod/work5-400.webp",
+          "medium": "img/gorod/work5-800.webp",
+          "full": "img/gorod/work5-1600.webp",
+          "w": 1023,
+          "h": 1280
+        },
+        {
+          "title": "",
+          "thumb": "img/gorod/work6-400.webp",
+          "medium": "img/gorod/work6-800.webp",
+          "full": "img/gorod/work6-1600.webp",
+          "w": 1264,
+          "h": 1024
+        }
+      ],
+      "order": 121,
+      "section": "galerei",
+      "stand": "Л05"
     },
     {
       "id": "gupal",
@@ -6187,8 +6367,9 @@
           "h": 2560
         }
       ],
-      "order": 121,
-      "section": "galerei"
+      "order": 122,
+      "section": "galerei",
+      "stand": "М05"
     },
     {
       "id": "kovaleva2",
@@ -6239,8 +6420,9 @@
           "h": 810
         }
       ],
-      "order": 122,
-      "section": "galerei"
+      "order": 123,
+      "section": "galerei",
+      "stand": "М05"
     },
     {
       "id": "krotenko",
@@ -6283,8 +6465,162 @@
           "h": 1101
         }
       ],
-      "order": 123,
-      "section": "galerei"
+      "order": 124,
+      "section": "galerei",
+      "stand": "М05"
+    },
+    {
+      "id": "kruglyanskaya",
+      "name": "Круглянская галерея",
+      "city": "Круглое",
+      "bio": "РО, Азовский р-н\n\nТатьяна Пескова — мультидисциплинарная художница. Родилась в Москве. Имеет высшее психологическое образование. В 2008 году обучалась в мастерской С. С. Брюханова, а в 2009 году — в мастерской М. М. Соркина.\n\nХудожественную деятельность начала в начале 2000-х годов. В 2002 году приняла участие в оформлении студенческого спектакля «Сказка про стрельца», создав декорации и костюмы. В 2009 году состоялась первая персональная выставка Татьяны Песковой под названием «Время быть» в галерее на Хохловском переулке в Москве. С этого времени художница активно участвует в групповых выставках, межрегиональных проектах и музейных экспозициях в Москве, Санкт-Петербурге и городах юга России. Среди значимых мероприятий последних лет — выставки «Перед тем, как проснулось утро», «Палимпсест», выставка мастерской М. М. Соркина, межрегиональная выставка АРТ-Ростов, «АзовАРТ», выставка в шахтинском краеведческом музее «Осенняя», проекты творческой группы «На земле Шахтинской», «Женский взгляд» и «Видеть прекрасное».",
+      "links": [],
+      "avatar": "img/kruglyanskaya/avatar.webp",
+      "works": [
+        {
+          "title": "",
+          "thumb": "img/kruglyanskaya/work1-400.webp",
+          "medium": "img/kruglyanskaya/work1-800.webp",
+          "full": "img/kruglyanskaya/work1-1600.webp",
+          "w": 1789,
+          "h": 2457
+        },
+        {
+          "title": "",
+          "thumb": "img/kruglyanskaya/work2-400.webp",
+          "medium": "img/kruglyanskaya/work2-800.webp",
+          "full": "img/kruglyanskaya/work2-1600.webp",
+          "w": 4096,
+          "h": 3072
+        },
+        {
+          "title": "",
+          "thumb": "img/kruglyanskaya/work3-400.webp",
+          "medium": "img/kruglyanskaya/work3-800.webp",
+          "full": "img/kruglyanskaya/work3-1600.webp",
+          "w": 1843,
+          "h": 2457
+        },
+        {
+          "title": "",
+          "thumb": "img/kruglyanskaya/work4-400.webp",
+          "medium": "img/kruglyanskaya/work4-800.webp",
+          "full": "img/kruglyanskaya/work4-1600.webp",
+          "w": 2457,
+          "h": 1843
+        },
+        {
+          "title": "",
+          "thumb": "img/kruglyanskaya/work5-400.webp",
+          "medium": "img/kruglyanskaya/work5-800.webp",
+          "full": "img/kruglyanskaya/work5-1600.webp",
+          "w": 2457,
+          "h": 1843
+        }
+      ],
+      "order": 125,
+      "section": "galerei",
+      "stand": "Л03"
+    },
+    {
+      "id": "kult",
+      "name": "Культ ЭПОХИ",
+      "city": "Ростов-на-Дону",
+      "bio": "«Культ Эпохи» — проект о художниках и событиях, формирующих мир искусства. Наша цель — популяризация современного творчества: от выставок и лекций до интервью с авторами. Мы показываем, как рождаются смыслы, знакомим с новыми именами и делаем актуальное искусство ближе.",
+      "links": [
+        {
+          "label": "ВКонтакте",
+          "url": "https://vk.com/epoch_artclub"
+        }
+      ],
+      "avatar": "img/kult/avatar.webp",
+      "works": [
+        {
+          "title": "",
+          "thumb": "img/kult/work1-400.webp",
+          "medium": "img/kult/work1-800.webp",
+          "full": "img/kult/work1-1600.webp",
+          "w": 1200,
+          "h": 1600
+        },
+        {
+          "title": "",
+          "thumb": "img/kult/work2-400.webp",
+          "medium": "img/kult/work2-800.webp",
+          "full": "img/kult/work2-1600.webp",
+          "w": 2560,
+          "h": 2560
+        },
+        {
+          "title": "",
+          "thumb": "img/kult/work3-400.webp",
+          "medium": "img/kult/work3-800.webp",
+          "full": "img/kult/work3-1600.webp",
+          "w": 1706,
+          "h": 2560
+        },
+        {
+          "title": "",
+          "thumb": "img/kult/work4-400.webp",
+          "medium": "img/kult/work4-800.webp",
+          "full": "img/kult/work4-1600.webp",
+          "w": 1704,
+          "h": 2560
+        }
+      ],
+      "order": 126,
+      "section": "galerei",
+      "stand": "И04"
+    },
+    {
+      "id": "m",
+      "name": "М-ГАЛЕРЕЯ",
+      "city": "Ростов-на-Дону",
+      "bio": "М-галерея — ведущая галерея современного искусства на Юге России. Основана в 2008 году. С 2012 года выставочный зал расположен по адресу: г. Ростов-на-Дону, ул. Пушкинская, 59.\nПриоритетное направление — искусство XX века. Ярко представлена южная школа живописи, а также работы международно известных авторов.",
+      "links": [
+        {
+          "label": "Сайт",
+          "url": "https://m-gallery.ru"
+        }
+      ],
+      "avatar": "img/m/avatar.webp",
+      "works": [
+        {
+          "title": "",
+          "thumb": "img/m/work1-400.webp",
+          "medium": "img/m/work1-800.webp",
+          "full": "img/m/work1-1600.webp",
+          "w": 1206,
+          "h": 1280
+        },
+        {
+          "title": "",
+          "thumb": "img/m/work2-400.webp",
+          "medium": "img/m/work2-800.webp",
+          "full": "img/m/work2-1600.webp",
+          "w": 630,
+          "h": 768
+        },
+        {
+          "title": "",
+          "thumb": "img/m/work3-400.webp",
+          "medium": "img/m/work3-800.webp",
+          "full": "img/m/work3-1600.webp",
+          "w": 1280,
+          "h": 1076
+        },
+        {
+          "title": "",
+          "thumb": "img/m/work4-400.webp",
+          "medium": "img/m/work4-800.webp",
+          "full": "img/m/work4-1600.webp",
+          "w": 426,
+          "h": 385
+        }
+      ],
+      "order": 127,
+      "section": "galerei",
+      "stand": "К05"
     },
     {
       "id": "maer",
@@ -6319,8 +6655,9 @@
           "h": 3742
         }
       ],
-      "order": 124,
-      "section": "galerei"
+      "order": 128,
+      "section": "galerei",
+      "stand": "М05"
     },
     {
       "id": "mechuk",
@@ -6403,252 +6740,9 @@
           "h": 1259
         }
       ],
-      "order": 125,
-      "section": "galerei"
-    },
-    {
-      "id": "goluboy",
-      "name": "«Голубой Горох» творческая группировка",
-      "city": "Республика Крым",
-      "bio": "На весеннем пленэре в апреле 2025-го года, который проходил в живописных местах Крыма. Родилась Творческая Группировка «Голубой горох». Основателями данной группы стали художники: Суксин Сергей, Пашков Дмитрий, Андрей Орлов, Наталья Любчик, Лаврищева Яна, Васильева Ирина, и Латышева Юлия. «Голубой горох» — это отсылка к творчеству художников Голубой Розы. Цветом данной группировки было решено выбрать именно королевский голубой, т.к. именно он чаще всего используется в картинах художников и ассоциируется с южным небом. Форма гороха - сфера, шар. Это геометрическое тело, которое не меняется в перспективе, несет идеальную сбалансированность и в то же время находится в движении. Горох собран в стручок и это имеет отсылку к единению в творчестве и пониманию мира в целом.",
-      "links": [
-        {
-          "label": "Telegram",
-          "url": "https://t.me/goluboy_goroh"
-        }
-      ],
-      "avatar": "img/goluboy/avatar.webp",
-      "works": [
-        {
-          "title": "",
-          "thumb": "img/goluboy/work1-400.webp",
-          "medium": "img/goluboy/work1-800.webp",
-          "full": "img/goluboy/work1-1600.webp",
-          "w": 1280,
-          "h": 1280
-        },
-        {
-          "title": "",
-          "thumb": "img/goluboy/work2-400.webp",
-          "medium": "img/goluboy/work2-800.webp",
-          "full": "img/goluboy/work2-1600.webp",
-          "w": 1280,
-          "h": 1279
-        },
-        {
-          "title": "",
-          "thumb": "img/goluboy/work3-400.webp",
-          "medium": "img/goluboy/work3-800.webp",
-          "full": "img/goluboy/work3-1600.webp",
-          "w": 1280,
-          "h": 1260
-        },
-        {
-          "title": "",
-          "thumb": "img/goluboy/work4-400.webp",
-          "medium": "img/goluboy/work4-800.webp",
-          "full": "img/goluboy/work4-1600.webp",
-          "w": 2624,
-          "h": 2679
-        },
-        {
-          "title": "",
-          "thumb": "img/goluboy/work5-400.webp",
-          "medium": "img/goluboy/work5-800.webp",
-          "full": "img/goluboy/work5-1600.webp",
-          "w": 960,
-          "h": 1280
-        },
-        {
-          "title": "",
-          "thumb": "img/goluboy/work6-400.webp",
-          "medium": "img/goluboy/work6-800.webp",
-          "full": "img/goluboy/work6-1600.webp",
-          "w": 2776,
-          "h": 2794
-        },
-        {
-          "title": "",
-          "thumb": "img/goluboy/work7-400.webp",
-          "medium": "img/goluboy/work7-800.webp",
-          "full": "img/goluboy/work7-1600.webp",
-          "w": 1904,
-          "h": 2925
-        },
-        {
-          "title": "",
-          "thumb": "img/goluboy/work8-400.webp",
-          "medium": "img/goluboy/work8-800.webp",
-          "full": "img/goluboy/work8-1600.webp",
-          "w": 1056,
-          "h": 1280
-        }
-      ],
-      "order": 126,
-      "section": "galerei"
-    },
-    {
-      "id": "kochura",
-      "name": "«АРТ КАЛИНА» творческое сообщество",
-      "city": "Сочи",
-      "bio": "Творческое сообщество художников «АРТ КАЛИНА» создано в 2024г. в городе Сочи. Это креативное объединение художников-единомышленников из разных городов, способствующее культурному развитию и социальному взаимодействию.\n\nУчастники: Калинина Анна, Кочура Инна, Прохорова Инна, Петлай Лилия, Беляускене Наталия.",
-      "links": [
-        {
-          "label": "ВКонтакте",
-          "url": "https://vk.com/kalina_russian"
-        }
-      ],
-      "avatar": "img/kochura/avatar.webp",
-      "works": [
-        {
-          "title": "Кочура Инна",
-          "thumb": "img/kochura/work1-400.webp",
-          "medium": "img/kochura/work1-800.webp",
-          "full": "img/kochura/work1-1600.webp",
-          "w": 630,
-          "h": 784
-        },
-        {
-          "title": "Петлай Лилия",
-          "thumb": "img/kochura/work2-400.webp",
-          "medium": "img/kochura/work2-800.webp",
-          "full": "img/kochura/work2-1600.webp",
-          "w": 880,
-          "h": 1109
-        },
-        {
-          "title": "Беляускене Наталия",
-          "thumb": "img/kochura/work3-400.webp",
-          "medium": "img/kochura/work3-800.webp",
-          "full": "img/kochura/work3-1600.webp",
-          "w": 634,
-          "h": 1280
-        },
-        {
-          "title": "Калинина Анна",
-          "thumb": "img/kochura/work4-400.webp",
-          "medium": "img/kochura/work4-800.webp",
-          "full": "img/kochura/work4-1600.webp",
-          "w": 999,
-          "h": 1024
-        }
-      ],
-      "order": 127,
-      "section": "galerei"
-    },
-    {
-      "id": "gorod",
-      "name": "«Город — Сад» творческое объединение",
-      "city": "Ростов-на-Дону",
-      "bio": "Выставка, организованная группой талантливых ростовских художников, представляет собой уникальное художественное пространство, в котором сплетаются разнообразные смыслы и идеи, исследующие взаимосвязь между природой и городской средой.\n\nОсновными темами являются цветы, птицы и городская архитектура — образы, которые, на первый взгляд, могут показаться обыденными, но через призму искусства раскрываются в новом свете.\n\nКаждый художник привносит в экспозицию свою индивидуальность, демонстрируя свое мастерство в использовании различных техник и материалов.\nЗдесь можно увидеть как классические живописные работы, так и современные техники, каждая из которых создает особую атмосферу.\n\nЦветочные композиции передают красоту и хрупкость природы, а образы птиц символизируют свободу и мечты, в то время как городская архитектура отражает сложность и постоянство вне времени.\n\nАвторы: Галина Чикова, Жилина Маргарита, Козлова Елена, Носко Лилия, Попова Анастасия, Склярова Наталья, Текнеджян Александра, Хатламаджиева Ольга, Шляпина Наталия",
-      "links": [
-        {
-          "label": "Сайт",
-          "url": "https://tasha-veeva.ru/gorod-sad"
-        }
-      ],
-      "avatar": "img/gorod/avatar.webp",
-      "works": [
-        {
-          "title": "",
-          "thumb": "img/gorod/work1-400.webp",
-          "medium": "img/gorod/work1-800.webp",
-          "full": "img/gorod/work1-1600.webp",
-          "w": 1280,
-          "h": 854
-        },
-        {
-          "title": "",
-          "thumb": "img/gorod/work2-400.webp",
-          "medium": "img/gorod/work2-800.webp",
-          "full": "img/gorod/work2-1600.webp",
-          "w": 964,
-          "h": 1280
-        },
-        {
-          "title": "",
-          "thumb": "img/gorod/work3-400.webp",
-          "medium": "img/gorod/work3-800.webp",
-          "full": "img/gorod/work3-1600.webp",
-          "w": 864,
-          "h": 1280
-        },
-        {
-          "title": "",
-          "thumb": "img/gorod/work4-400.webp",
-          "medium": "img/gorod/work4-800.webp",
-          "full": "img/gorod/work4-1600.webp",
-          "w": 960,
-          "h": 1280
-        },
-        {
-          "title": "",
-          "thumb": "img/gorod/work5-400.webp",
-          "medium": "img/gorod/work5-800.webp",
-          "full": "img/gorod/work5-1600.webp",
-          "w": 1023,
-          "h": 1280
-        },
-        {
-          "title": "",
-          "thumb": "img/gorod/work6-400.webp",
-          "medium": "img/gorod/work6-800.webp",
-          "full": "img/gorod/work6-1600.webp",
-          "w": 1264,
-          "h": 1024
-        }
-      ],
-      "order": 128,
-      "section": "galerei"
-    },
-    {
-      "id": "m",
-      "name": "М-ГАЛЕРЕЯ",
-      "city": "Ростов-на-Дону",
-      "bio": "М-галерея — ведущая галерея современного искусства на Юге России. Основана в 2008 году. С 2012 года выставочный зал расположен по адресу: г. Ростов-на-Дону, ул. Пушкинская, 59.\nПриоритетное направление — искусство XX века. Ярко представлена южная школа живописи, а также работы международно известных авторов.",
-      "links": [
-        {
-          "label": "Сайт",
-          "url": "https://m-gallery.ru"
-        }
-      ],
-      "avatar": "img/m/avatar.webp",
-      "works": [
-        {
-          "title": "",
-          "thumb": "img/m/work1-400.webp",
-          "medium": "img/m/work1-800.webp",
-          "full": "img/m/work1-1600.webp",
-          "w": 1206,
-          "h": 1280
-        },
-        {
-          "title": "",
-          "thumb": "img/m/work2-400.webp",
-          "medium": "img/m/work2-800.webp",
-          "full": "img/m/work2-1600.webp",
-          "w": 630,
-          "h": 768
-        },
-        {
-          "title": "",
-          "thumb": "img/m/work3-400.webp",
-          "medium": "img/m/work3-800.webp",
-          "full": "img/m/work3-1600.webp",
-          "w": 1280,
-          "h": 1076
-        },
-        {
-          "title": "",
-          "thumb": "img/m/work4-400.webp",
-          "medium": "img/m/work4-800.webp",
-          "full": "img/m/work4-1600.webp",
-          "w": 426,
-          "h": 385
-        }
-      ],
       "order": 129,
-      "section": "galerei"
+      "section": "galerei",
+      "stand": "М05"
     }
   ]
 }

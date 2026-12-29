@@ -67,7 +67,7 @@ class Gallery {
 
     host.innerHTML =
       '<div class="artg-stage" tabindex="0" role="application" ' +
-        'aria-label="Виртуальная галерея: ходьба стрелками или W/S, полотна открываются нажатием">' +
+        'aria-label="' + (this.touch ? 'Виртуальная галерея: коснитесь пола для перехода, полотна открываются нажатием' : 'Виртуальная галерея: ходьба стрелками или W/S, полотна открываются нажатием') + '">' +
         '<canvas class="artg-canvas"></canvas>' +
         // телефон: зал на странице невысокий — вход одной кнопкой сразу во весь экран
         '<div class="artg-enter" hidden><button type="button" class="artg-btn artg-enter__btn" data-a="enter">' +
@@ -545,6 +545,7 @@ class Gallery {
     st.querySelector('.artg-qpanel').hidden = true;
     st.querySelector('[data-a="q"]').setAttribute('aria-expanded', 'false');
     st.classList.remove('has-panel');
+    if (this.bridge && this.bridge.closeOverlays) this.bridge.closeOverlays();
   }
 
   /* убрать всплывающую подсказку (например, когда открывается панель) */
@@ -592,13 +593,17 @@ class Gallery {
     const html = sections.map((sec) => {
       const items = sec.list.filter((gi) => {
         const a = artists[gi];
-        return a.works && a.works.length &&
-          (!q || a.name.toLowerCase().includes(q) || (a.city || '').toLowerCase().includes(q));
+        const hay = (a.name + ' ' + (a.city || '') + ' ' + (a.stand || '')).toLowerCase();
+        return a.works && a.works.length && (!q || hay.includes(q));
       });
       if (!items.length) return '';
       return (sections.length > 1 ? '<p class="artg-panel__sec">' + esc(sec.title) + '</p>' : '') +
-        items.map((gi) => '<button type="button" data-gi="' + gi + '">' + esc(artists[gi].name) +
-          (artists[gi].city ? '<i>' + esc(artists[gi].city) + '</i>' : '') + '</button>').join('');
+        items.map((gi) => {
+          const a = artists[gi];
+          const sub = [a.stand ? (/^[А-ЯA-Z0-9]/i.test(a.stand) && a.stand.length <= 10 ? 'Стенд ' + a.stand : a.stand) : '', a.city || ''].filter(Boolean).join(' · ');
+          return '<button type="button" data-gi="' + gi + '">' + esc(a.name) +
+            (sub ? '<i>' + esc(sub) + '</i>' : '') + '</button>';
+        }).join('');
     }).join('');
     this.stage.querySelector('.artg-panel__list').innerHTML = html || '<p class="artg-panel__none">Никого не нашлось</p>';
   }
@@ -813,7 +818,7 @@ class Gallery {
     const x = (e.clientX - rc.left) * cv.width / rc.width, y = (e.clientY - rc.top) * cv.height / rc.height;
     if (y > H - hallH - 14) { this.toggleMap(false); this.goHall(); return; }
     cs.forEach((c, ci) => {
-      const cx = x0 + ci * (colW + 20);
+      const cx = x0 + ci * (colW + 24);
       if (x < cx || x > cx + colW || y < top || y > bottom) return;
       const ri = Math.min(c.rooms.length - 1, Math.floor((bottom - y) / ((bottom - top) / c.rooms.length)));
       this.toggleMap(false);
@@ -1152,6 +1157,10 @@ class Gallery {
     const c = this.plan.corridors[i];
     if (!c) return;
     this.focus = null;
+    this.room = i;
+    this.sub = c.rooms[0] || null;
+    this.bay = null;
+    this.updateWhere();
     this.travel(c.cx, c.rooms[0].z0 - 1.8, 0, -0.02);
   }
 
@@ -1160,6 +1169,10 @@ class Gallery {
     const r = c && c.rooms[ri];
     if (!r) return;
     this.focus = null;
+    this.room = si;
+    this.sub = r;
+    this.bay = null;
+    this.updateWhere();
     this.travel(c.cx, r.z0 - 1.6, 0, -0.02);
   }
 
@@ -1167,6 +1180,10 @@ class Gallery {
     this.focus = null;
     const hall = this.plan.hall;
     const from = this.plan.corridors[this.room];
+    this.room = -1;
+    this.sub = null;
+    this.bay = null;
+    this.updateWhere();
     this.travel(from ? from.cx : 0, hall.z1 - 5, 0, -0.02);
   }
 

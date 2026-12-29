@@ -4,35 +4,58 @@
    Все классы с префиксом .artc- (изоляция от стилей сайта).
    ============================================================ */
 
-/* ------------------ переключатель режимов ------------------ */
+/* ------------------ переключатель режимов (внутри тёмного Hero) ------------------ */
 .artc-views {
-  position: relative; z-index: 3;
-  display: flex; gap: 8px; justify-content: center;
-  margin: 0 auto 22px;
-  background: rgba(33, 29, 23, .07);
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
   padding: 5px;
   width: -moz-fit-content;
   width: fit-content;
 }
 .artc-views__btn {
-  border: none; cursor: pointer;
+  border: none;
+  cursor: pointer;
   background: transparent;
-  color: var(--artc-ink);
-  font-size: 15px;
-  padding: 9px 22px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 10px 20px;
   border-radius: 999px;
-  display: flex; align-items: center; gap: 8px;
-  transition: background .28s ease, color .28s ease, box-shadow .28s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  transition: background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
 }
-.artc-views__btn svg { width: 17px; height: 17px; opacity: .75; }
-.artc-views__btn:hover { background: rgba(255, 255, 255, .55); }
+.artc-views__btn svg { width: 17px; height: 17px; opacity: 0.85; flex-shrink: 0; }
+.artc-views__btn:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.1); }
 .artc-views__btn.is-active {
-  background: var(--artc-ink); color: #F7EFDA;
-  box-shadow: 0 6px 18px rgba(33, 29, 23, .3);
+  background: var(--artc-blue, #008AAA);
+  color: #FFFFFF;
+  box-shadow: 0 8px 22px rgba(0, 138, 170, 0.34);
 }
 .artc-views__btn.is-active svg { opacity: 1; }
-.artc-views__btn:focus-visible { outline: 3px solid var(--artc-teal); outline-offset: 2px; }
+.artc-views__btn:focus-visible { outline: 2px solid #4CC3DF; outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .artc-views {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .artc-views__btn {
+    padding: 9px 12px;
+    font-size: 13.5px;
+    min-height: 42px;
+  }
+}
 
 .artc-view { display: none; }
 .artc-view.is-active { display: block; animation: artc-view-in .5s ease-out; }
@@ -49,9 +72,9 @@
 
   position: relative;
   z-index: 1;
-  max-width: 1160px;
+  max-width: 1280px;
   margin: 0 auto;
-  height: clamp(480px, 80vh, 760px);
+  height: clamp(500px, 78vh, 760px);
   border-radius: 22px;
   overflow: hidden;
   background: #CBBB92;
@@ -374,34 +397,55 @@
    Разделы выставки и поиск художника в длинном зале
    ============================================================ */
 
-/* переключатель «Арт-салон / Галереи» — под переключателем режима просмотра */
+/* переключатель «Все / Арт-салон / Галереи» внутри Hero */
 .artc-sections {
-  position: relative; z-index: 3;
-  display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
-  margin: -8px auto 22px;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0;
 }
 .artc-sections__btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  border: 1px solid rgba(33, 29, 23, .16);
-  background: rgba(255, 255, 255, .5);
-  color: var(--artc-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.82);
   border-radius: 999px;
-  padding: 8px 18px;
-  font-size: 15px;
+  padding: 8px 16px;
+  font-size: 13.5px;
+  font-weight: 500;
   cursor: pointer;
-  transition: background .25s ease, border-color .25s ease, transform .25s ease;
+  transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
 }
+.artc-sections__btn[hidden] { display: none; }
 .artc-sections__btn i {
-  font-style: normal; font-size: 12px;
-  padding: 1px 8px; border-radius: 999px;
-  background: rgba(33, 29, 23, .1);
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-variant-numeric: tabular-nums;
 }
-.artc-sections__btn:hover { background: #fff; transform: translateY(-1px); }
+.artc-sections__btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
 .artc-sections__btn.is-active {
-  background: var(--artc-teal); border-color: var(--artc-teal); color: #fff;
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--artc-ink, #1E1C1A);
 }
-.artc-sections__btn.is-active i { background: rgba(255, 255, 255, .26); }
-.artc-sections__btn:focus-visible { outline: 3px solid var(--artc-teal); outline-offset: 2px; }
+.artc-sections__btn.is-active i {
+  background: rgba(30, 28, 26, 0.1);
+  color: var(--artc-ink, #1E1C1A);
+}
+.artc-sections__btn:focus-visible { outline: 2px solid #4CC3DF; outline-offset: 2px; }
 
 /* кнопка со списком художников вместо ряда фамилий */
 
@@ -485,11 +529,10 @@
 .artc-find__other:hover, .artc-find__other:focus-visible { background: rgba(251, 243, 224, .14); outline: none; }
 
 @media (max-width: 600px) {
-  .artc-sections { margin: -4px auto 18px; gap: 6px; }
-  .artc-sections__btn { padding: 7px 14px; font-size: 13.5px; }
+  .artc-sections { margin: 0; gap: 6px; }
+  .artc-sections__btn { padding: 7px 13px; font-size: 13px; min-height: 38px; }
   .artc-find { width: calc(100% - 16px); max-height: 84%; }
   .artc-find__list button { padding: 7px 8px; }
-  
 }
 
 /* указатель по буквам внутри панели поиска зала */
@@ -515,9 +558,30 @@
 .artc-glwrap {
   position: relative;
   z-index: 1;
-  max-width: 1160px;
+  max-width: 1280px;
   margin: 0 auto;
-  min-height: clamp(480px, 80vh, 760px);
+  min-height: clamp(500px, 78vh, 760px);
+}
+/* Исключение наложений кнопки входа и панелей 3D-зала (работает даже со старым gallery.js) */
+.artg-stage { max-width: 1280px !important; }
+.artg-stage .artg-top { z-index: 8 !important; }
+.artg-stage .artg-menu,
+.artg-stage .artg-panel,
+.artg-stage .artg-map,
+.artg-stage .artg-qpanel { z-index: 12 !important; }
+.artg-stage.is-menu .artg-enter,
+.artg-stage.has-panel .artg-enter,
+.artg-stage.has-cur .artg-enter,
+.artg-stage.has-live-open .artg-enter {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.artg-stage.is-menu .artc-live,
+.artg-stage.is-menu .artc-cur,
+.artg-stage.has-panel .artc-live,
+.artg-stage.has-panel .artc-cur {
+  display: none !important;
 }
 .artc-glload {
   position: absolute;
@@ -870,7 +934,9 @@
 .artg-stage.is-menu .artc-live-pill, .artg-stage.has-panel .artc-live-pill { display: none; }
 /* окно онлайн-режима открыто в зале — кнопка «На выставке: N» дублировала бы его; закрыли — снова видна */
 .has-live-open > .artc-live-pill { display: none; }
-.artc-live-pill--head { position: static; display: flex; width: max-content; margin: -4px auto 18px; box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
+.artc-live-pill--head { position: static; display: inline-flex; width: max-content; margin: 0; background: rgba(255, 255, 255, .12); color: #fff; border: 1px solid rgba(255, 255, 255, .18); box-shadow: none; }
+.artc-live-pill--head:hover { background: rgba(255, 255, 255, .2); }
+.artc-live-pill[hidden] { display: none !important; }
 .artg-stage.is-narrow .artc-live-pill { top: 56px; right: 10px; height: 34px; font-size: 13px; padding: 0 12px 0 10px; }
 .artg-stage.is-narrow.has-live .artg-where { padding-right: 150px; }
 @media (max-width: 600px) {

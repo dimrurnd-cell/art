@@ -50,13 +50,47 @@
   }
 
   // <picture> c webp + jpg/png-фолбэком
-  function pictureHTML(webpUrl, alt, lazy) {
+  function pictureHTML(webpUrl, alt, lazy, cls) {
     var fallback = webpUrl.replace(/\.webp$/, webpUrl.indexOf('logo') !== -1 ? '.png' : '.jpg');
     return '<picture>' +
       '<source srcset="' + esc(webpUrl) + '" type="image/webp">' +
-      '<img src="' + esc(fallback) + '" alt="' + esc(alt) + '"' +
-      (lazy ? ' loading="lazy"' : '') + '>' +
+      '<img' + (cls ? ' class="' + esc(cls) + '"' : '') + ' src="' + esc(fallback) + '" alt="' + esc(alt) + '"' +
+      (lazy ? ' loading="lazy" decoding="async"' : ' decoding="async"') + '>' +
       '</picture>';
+  }
+
+  function monogram(name) {
+    var s = String(name || '').trim();
+    var m11 = s.match(/\d\+\d/);
+    if (m11) return m11[0];
+    var q = s.match(/[«"']([^»"']{2,})[»"']/);
+    var clean = (q ? q[1] : s).replace(/[«»"']/g, '').trim();
+    var parts = clean.split(/[\s\-]+/).filter(Boolean);
+    if (!parts.length) return 'АР';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+  }
+
+  function avatarHTML(webpUrl, name, lazy) {
+    var mono = '<span class="artc-ava-mono" aria-hidden="true">' + esc(monogram(name)) + '</span>';
+    if (!webpUrl) return mono;
+    var fallback = webpUrl.replace(/\.webp$/, '.jpg');
+    var onerr = 'var p=this.closest(\'.artc-card__ava,.artc-artist__ava\');if(p)p.classList.add(\'is-fallback\');';
+    return mono + '<picture>' +
+      '<source srcset="' + esc(webpUrl) + '" type="image/webp">' +
+      '<img src="' + esc(fallback) + '" alt="' + esc(name) + '"' +
+      (lazy ? ' loading="lazy"' : '') + ' decoding="async" onerror="' + onerr + '">' +
+      '</picture>';
+  }
+
+  function standLabel(stand) {
+    var s = String(stand || '').trim();
+    if (!s) return '';
+    var low = s.toLowerCase();
+    if (low === 'периметр') return 'Периметр';
+    if (low.indexOf('заочн') !== -1) return 'Заочно';
+    if (low.indexOf('галерея') !== -1) return 'Галерея скульптуры';
+    return 'Стенд ' + s;
   }
 
   function getCookie(name) {
@@ -189,7 +223,7 @@
     this.liveUrl = (root.getAttribute('data-live') || '').replace(/\/?$/, '/').replace(/^\/$/, '');
     // data-privacy: страница «Политика обработки персональных данных» — ссылка у согласия в онлайн-режиме
     var priv = root.getAttribute('data-privacy') || '';
-    this.privacyUrl = /^https?:\/\//i.test(priv) ? priv : '';
+    this.privacyUrl = /^(\/|https?:\/\/)/i.test(priv) ? priv : '';
     // data-hall: "webgl" | "css" | "" (сам решит по устройству)
     this.hallMode = root.getAttribute('data-hall') || '';
     var base = this.base;
@@ -208,8 +242,11 @@
      и когда вставлен только код блока с контейнером. */
   Widget.prototype.ensureStyles = function () {
     var self = this;
+    if (document.getElementById('artcatalog-inline-css') && document.getElementById('artcatalog-hall-css')) return;
     var links = document.querySelectorAll('link[rel="stylesheet"]');
     var linked = function (file) {
+      if (file === 'catalog.css' && document.getElementById('artcatalog-inline-css')) return true;
+      if (file === 'hall.css' && document.getElementById('artcatalog-hall-css')) return true;
       for (var i = 0; i < links.length; i++) {
         if ((links[i].getAttribute('href') || '').indexOf(file) !== -1) return true;
       }
@@ -327,33 +364,49 @@
     return (sec ? sec.list : []).map(function (i) { return self.artists[i]; });
   };
 
-  /* Сквозные номера художников раздела, прошедших поиск и выбранную букву.
-     Пустой отбор — это все, а не никто. */
+  /* Сквозные номера художников, прошедших поиск и выбранную букву.
+     В режиме витрины (Каталог) можно выбрать как конкретный раздел, так и «Все разделы» (gridSec === -1). */
+  Widget.prototype.activeList = function () {
+    if (this.viewMode === 'grid' && this.gridSec === -1) {
+      var all = [];
+      for (var i = 0; i < this.artists.length; i++) all.push(i);
+      return all;
+    }
+    var secIdx = this.viewMode === 'grid' && this.gridSec != null ? this.gridSec : this.section;
+    var sec = this.sections[secIdx] || this.sections[0];
+    return sec ? sec.list : [];
+  };
+
   Widget.prototype.picked = function () {
-    var sec = this.sections[this.section];
-    if (!sec) return [];
+    var pool = this.activeList();
+    if (!pool.length) return [];
     var self = this;
-    var q = (this.query || '').trim().toLowerCase();
+    var q = (this.query || '').trim().toLowerCase().replace(/ё/g, 'е');
     var letter = this.letter || '';
-    return sec.list.filter(function (i) {
+    return pool.filter(function (i) {
       var a = self.artists[i];
       if (letter && firstLetter(a.name) !== letter) return false;
       if (!q) return true;
-      return (a.name + ' ' + (a.city || '')).toLowerCase().indexOf(q) !== -1;
+      var wTitles = (a.works || []).map(function (w) { return w.title || ''; }).join(' ');
+      var hay = (a.name + ' ' + (a.city || '') + ' ' + (a.stand || '') + ' ' + wTitles).toLowerCase().replace(/ё/g, 'е');
+      return hay.indexOf(q) !== -1;
     });
   };
 
-  /* Поиск идёт внутри раздела. Совпадения в других разделах — для подсказки
-     «ещё N — в разделе …»: раздел с наибольшим числом совпадений или null */
+  /* Совпадения в других разделах — если в витрине выбран один конкретный раздел */
   Widget.prototype.otherMatches = function (query) {
-    var q = (query || '').trim().toLowerCase();
+    if (this.viewMode === 'grid' && this.gridSec === -1) return null;
+    var q = (query || '').trim().toLowerCase().replace(/ё/g, 'е');
     if (!q) return null;
+    var curSec = this.viewMode === 'grid' && this.gridSec != null ? this.gridSec : this.section;
     var self = this, best = null;
     this.sections.forEach(function (sec, j) {
-      if (j === self.section) return;
+      if (j === curSec) return;
       var n = sec.list.filter(function (i) {
         var a = self.artists[i];
-        return (a.name + ' ' + (a.city || '')).toLowerCase().indexOf(q) !== -1;
+        var wTitles = (a.works || []).map(function (w) { return w.title || ''; }).join(' ');
+        var hay = (a.name + ' ' + (a.city || '') + ' ' + (a.stand || '') + ' ' + wTitles).toLowerCase().replace(/ё/g, 'е');
+        return hay.indexOf(q) !== -1;
       }).length;
       if (n && (!best || n > best.n)) best = { sec: j, n: n, title: sec.title };
     });
@@ -363,19 +416,22 @@
   /* Тот же поиск — в другом разделе (кнопка подсказки) */
   Widget.prototype.searchIn = function (j) {
     var q = this.query;
-    this.switchSection(j, true);                 // 3D-зал, если он открыт, не двигаем
+    this.gridSec = j;
+    if (j >= 0) this.switchSection(j, true);
+    this.syncSectionBtns();
     var input = this.wrap.querySelector('.artc-search__input');
     if (input) { input.value = q; this.wrap.querySelector('.artc-search__clear').hidden = !q; }
     this.query = q;
+    this.gridShown = 24;
     this.buildCarousel();
   };
 
-  /* Буквы, которые вообще есть у художников раздела */
+  /* Буквы, которые есть у художников выбранного пула */
   Widget.prototype.letters = function () {
-    var sec = this.sections[this.section];
-    if (!sec) return [];
+    var pool = this.activeList();
+    if (!pool.length) return [];
     var self = this, seen = {}, out = [];
-    sec.list.forEach(function (i) {
+    pool.forEach(function (i) {
       var L = firstLetter(self.artists[i].name);
       if (!seen[L]) { seen[L] = 1; out.push(L); }
     });
@@ -383,126 +439,144 @@
       if (a === '#') return 1;
       if (b === '#') return -1;
       var ra = /[А-ЯЁ]/.test(a), rb = /[А-ЯЁ]/.test(b);
-      if (ra !== rb) return ra ? -1 : 1;          // сперва кириллица
+      if (ra !== rb) return ra ? -1 : 1;
       return a < b ? -1 : a > b ? 1 : 0;
     });
   };
 
-  /* Закреплённая сверху шапка сайта (на Tilda — своя, position: fixed):
-     её нижний край в окне, 0 — шапки нет или она сейчас спрятана */
-  function fixedHeaderBottom(except) {
-    if (!document.elementsFromPoint) return 0;
-    var w = window.innerWidth, best = 0, xs = [w / 2, 12, w - 12];
-    for (var i = 0; i < xs.length; i++) {
-      var els = document.elementsFromPoint(xs[i], 2);
-      for (var j = 0; j < els.length; j++) {
-        var e = els[j];
-        if (except.contains(e) || e === document.body || e === document.documentElement) continue;
-        for (var a = e; a && a !== document.body; a = a.parentElement) {
-          var pos = getComputedStyle(a).position;
-          if (pos !== 'fixed' && pos !== 'sticky') continue;
-          var r = a.getBoundingClientRect();
-          if (r.top <= 1 && r.bottom > 0 && r.bottom < window.innerHeight * 0.4 && r.width > w * 0.5) best = Math.max(best, r.bottom);
-          break;
-        }
-      }
-    }
-    return best;
-  }
+  /* Тёмный редакционный Hero сам задаёт безопасный верхний отступ под фиксированной шапкой Tilda,
+     поэтому динамический сдвиг paddingTop, который обрезал заголовок при смене табов, больше не нужен. */
+  Widget.prototype.clearFixedHeader = function () {};
 
-  /* Каталог — первый блок страницы под закреплённой шапкой сайта: без
-     этого шапка накрывала логотип и заголовок каталога. Отступ сверху
-     растёт ровно на ту часть шапки, что наезжает на каталог. Шапка,
-     спрятанная на время прокрутки, — помним её прежнюю высоту. */
-  Widget.prototype.clearFixedHeader = function () {
-    var wrap = this.wrap;
-    if (!wrap) return;
-    var h = fixedHeaderBottom(this.root);
-    if (h > 0) this.headerH = h;
-    wrap.style.paddingTop = '';
-    var hh = this.headerH || 0;
-    if (!hh) return;
-    var top = wrap.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
-    var over = hh - top;
-    if (over > 0) wrap.style.paddingTop = (parseFloat(getComputedStyle(wrap).paddingTop) + over) + 'px';
+  Widget.prototype.totalWorksCount = function (indices) {
+    var self = this, sum = 0;
+    (indices || []).forEach(function (gi) { sum += ((self.artists[gi] && self.artists[gi].works) || []).length; });
+    return sum;
+  };
+
+  Widget.prototype.syncSectionBtns = function () {
+    if (!this.wrap) return;
+    var allBtn = this.wrap.querySelector('[data-section="-1"]');
+    if (allBtn) allBtn.hidden = (this.viewMode !== 'grid');
+    var activeSec = (this.viewMode === 'grid') ? this.gridSec : this.section;
+    var btns = this.wrap.querySelectorAll('[data-section]');
+    for (var b = 0; b < btns.length; b++) {
+      var idx = +btns[b].getAttribute('data-section');
+      var on = idx === activeSec;
+      btns[b].classList.toggle('is-active', on);
+      btns[b].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
   };
 
   Widget.prototype.render = function () {
     var r = this.root;
     r.innerHTML = '';
+    this.viewMode = 'hall';
+    this.gridSec = -1;     // в режиме «Каталог» по умолчанию показываем все 129 участников
+    this.gridShown = 24;
+
+    var allIndices = [];
+    for (var ai = 0; ai < this.artists.length; ai++) allIndices.push(ai);
+    var totalArtists = this.artists.length;
+    var totalWorks = this.totalWorksCount(allIndices);
+
     var wrap = el('div', 'artc-root');
     wrap.innerHTML =
-      '<span class="artc-blob artc-blob--1"></span>' +
-      '<span class="artc-blob artc-blob--2"></span>' +
-      '<span class="artc-blob artc-blob--3"></span>' +
-      '<span class="artc-blob artc-blob--4"></span>' +
-      '<span class="artc-drop artc-drop--1"></span>' +
-      '<span class="artc-drop artc-drop--2"></span>' +
-      '<span class="artc-drop artc-drop--3"></span>' +
-      '<span class="artc-drop artc-drop--4"></span>' +
-      '<header class="artc-head">' +
-        '<div class="artc-head__logo">' + pictureHTML(this.base + 'img/logo.webp', 'АРТ Ростов', false) + '</div>' +
-        '<h2 class="artc-head__title">Каталог художников</h2>' +
-        '<span class="artc-head__sub">Все грани искусства</span>' +
-      '</header>' +
-      '<div class="artc-views" role="tablist" aria-label="Способ просмотра">' +
-        '<button type="button" class="artc-views__btn is-active" data-view="hall" role="tab" aria-selected="true">' +
-          ICON_HALL + 'Виртуальный зал</button>' +
-        '<button type="button" class="artc-views__btn" data-view="grid" role="tab" aria-selected="false">' +
-          ICON_GRID + 'Каталог</button>' +
-      '</div>' +
-      (this.sections.length > 1
-        ? '<div class="artc-sections" role="tablist" aria-label="Раздел выставки">' +
-            this.sections.map(function (sec, i) {
-              return '<button type="button" class="artc-sections__btn' +
-                (i === 0 ? ' is-active' : '') + '" data-section="' + i + '" role="tab" ' +
-                'aria-selected="' + (i === 0) + '">' + esc(sec.title) +
-                '<i>' + sec.list.length + '</i></button>';
-            }).join('') +
-          '</div>'
-        : '') +
-      '<div class="artc-view artc-view--hall is-active"></div>' +
-      '<div class="artc-view artc-view--grid">' +
-        '<div class="artc-filter">' +
-          '<div class="artc-search">' + ICON_FIND +
-            '<input type="search" class="artc-search__input" placeholder="Поиск по фамилии или городу" ' +
-              'aria-label="Поиск по фамилии или городу" autocomplete="off">' +
-            '<button type="button" class="artc-search__clear" aria-label="Очистить" hidden>&#10005;</button>' +
+      '<header class="artc-hero">' +
+        '<div class="artc-hero__bg" aria-hidden="true"></div>' +
+        '<div class="artc-hero__overlay" aria-hidden="true"></div>' +
+        '<div class="artc-hero__inner">' +
+          '<p class="artc-hero__eyebrow">Арт-Ростов 2027 · Онлайн-экспозиция</p>' +
+          '<h1 class="artc-hero__title">Каталог художников <em>и виртуальный зал</em></h1>' +
+          '<p class="artc-hero__sub">' + totalArtists + ' ' + plural(totalArtists, 'участник', 'участника', 'участников') +
+            ' и ' + totalWorks + ' ' + plural(totalWorks, 'произведение', 'произведения', 'произведений') +
+            ' живописи, графики и скульптуры — прогуляйтесь по 3D-галерее с куратором или выберите картину в каталоге.</p>' +
+          '<div class="artc-dock">' +
+            '<div class="artc-views" role="tablist" aria-label="Способ просмотра">' +
+              '<button type="button" class="artc-views__btn is-active" data-view="hall" role="tab" aria-selected="true">' +
+                ICON_HALL + '<span>Виртуальный 3D-зал</span></button>' +
+              '<button type="button" class="artc-views__btn" data-view="grid" role="tab" aria-selected="false">' +
+                ICON_GRID + '<span>Каталог работ</span></button>' +
+            '</div>' +
+            (this.sections.length > 1
+              ? '<div class="artc-sections" role="tablist" aria-label="Раздел выставки">' +
+                  '<button type="button" class="artc-sections__btn" data-section="-1" role="tab" aria-selected="false" hidden>' +
+                    'Все разделы<i>' + totalArtists + '</i></button>' +
+                  this.sections.map(function (sec, i) {
+                    return '<button type="button" class="artc-sections__btn' +
+                      (i === 0 ? ' is-active' : '') + '" data-section="' + i + '" role="tab" ' +
+                      'aria-selected="' + (i === 0) + '">' + esc(sec.title) +
+                      '<i>' + sec.list.length + '</i></button>';
+                  }).join('') +
+                '</div>'
+              : '') +
           '</div>' +
-          '<div class="artc-abc" role="group" aria-label="Указатель по первой букве"></div>' +
-          '<p class="artc-filter__count" aria-live="polite"></p>' +
-          '<button type="button" class="artc-filter__more" hidden></button>' +
         '</div>' +
-        '<p class="artc-empty" hidden>Никого не нашлось. Проверьте написание или сбросьте фильтр.</p>' +
-        '<div class="artc-carousel" role="region" aria-roledescription="карусель" aria-label="Художники выставки" tabindex="0">' +
-          '<button type="button" class="artc-arrow artc-arrow--prev" aria-label="Предыдущий художник">' + ARROW_L + '</button>' +
-          '<div class="artc-carousel__viewport"><div class="artc-carousel__track"></div></div>' +
-          '<button type="button" class="artc-arrow artc-arrow--next" aria-label="Следующий художник">' + ARROW_R + '</button>' +
-          '<div class="artc-dots" role="group" aria-label="Страницы каталога"></div>' +
+      '</header>' +
+      '<div class="artc-body">' +
+        '<div class="artc-view artc-view--hall is-active"></div>' +
+        '<div class="artc-view artc-view--grid">' +
+          '<div class="artc-filter">' +
+            '<div class="artc-filter__top">' +
+              '<div class="artc-search">' + ICON_FIND +
+                '<input type="search" class="artc-search__input" placeholder="Поиск по художнику, картине, городу или стенду (А01)…" ' +
+                  'aria-label="Поиск по художнику, картине, городу или стенду" autocomplete="off">' +
+                '<button type="button" class="artc-search__clear" aria-label="Очистить поиск" hidden>&#10005;</button>' +
+              '</div>' +
+              '<div class="artc-filter__meta">' +
+                '<p class="artc-filter__count" aria-live="polite"></p>' +
+                '<button type="button" class="artc-filter__reset" hidden>Сбросить фильтр</button>' +
+                '<button type="button" class="artc-filter__more" hidden></button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="artc-abc" role="group" aria-label="Указатель по первой букве"></div>' +
+          '</div>' +
+          '<p class="artc-empty" hidden>По вашему запросу участников не найдено. Проверьте написание или сбросьте фильтр.</p>' +
+          '<div class="artc-grid" role="list" aria-label="Художники и галереи выставки"></div>' +
+          '<div class="artc-more-wrap" hidden>' +
+            '<button type="button" class="artc-loadmore">Показать ещё</button>' +
+          '</div>' +
         '</div>' +
       '</div>';
     r.appendChild(wrap);
     this.wrap = wrap;
 
     var self = this;
+    this.syncSectionBtns();
     this.buildCarousel();
 
-    var track = wrap.querySelector('.artc-carousel__track');
-    track.addEventListener('click', function (e) {
+    var grid = wrap.querySelector('.artc-grid');
+    grid.addEventListener('click', function (e) {
+      var btn3d = e.target.closest('[data-goto3d]');
+      if (btn3d) {
+        e.stopPropagation();
+        self.jumpTo3D(+btn3d.getAttribute('data-goto3d'));
+        return;
+      }
       var btn = e.target.closest('[data-artist]');
       if (btn) self.openArtist(+btn.getAttribute('data-artist'));
     });
 
-    wrap.querySelector('.artc-arrow--prev').addEventListener('click', function () { self.goTo(self.index - 1); });
-    wrap.querySelector('.artc-arrow--next').addEventListener('click', function () { self.goTo(self.index + 1); });
-
-    var carousel = wrap.querySelector('.artc-carousel');
-    carousel.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') { self.goTo(self.index - 1); e.preventDefault(); }
-      if (e.key === 'ArrowRight') { self.goTo(self.index + 1); e.preventDefault(); }
+    var loadMoreBtn = wrap.querySelector('.artc-loadmore');
+    loadMoreBtn.addEventListener('click', function () {
+      self.gridShown += 24;
+      self.buildCarousel(true);
     });
 
-    this.bindSwipe(wrap.querySelector('.artc-carousel__viewport'));
+    if (window.IntersectionObserver) {
+      this.moreIO = new IntersectionObserver(function (entries) {
+        for (var k = 0; k < entries.length; k++) {
+          if (entries[k].isIntersecting && self.viewMode === 'grid') {
+            var totalPicked = self.picked().length;
+            if (self.gridShown < totalPicked) {
+              self.gridShown += 24;
+              self.buildCarousel(true);
+            }
+          }
+        }
+      }, { rootMargin: '320px 0px' });
+      this.moreIO.observe(wrap.querySelector('.artc-more-wrap'));
+    }
 
     // переключатель «зал / каталог»
     wrap.querySelector('.artc-views').addEventListener('click', function (e) {
@@ -510,26 +584,40 @@
       if (b) self.switchView(b.getAttribute('data-view'));
     });
 
-    // онлайн-режим: кнопка под переключателем и подключение, если посетитель уже был онлайн
+    // онлайн-режим (включается только если задан data-live и сервер доступен)
     this.liveInit();
     this.liveHead();
 
-    // поиск и указатель по буквам
+    // поиск, сброс и указатель по буквам
     var search = wrap.querySelector('.artc-search__input');
     var clear = wrap.querySelector('.artc-search__clear');
+    var resetBtn = wrap.querySelector('.artc-filter__reset');
     var searchT = null;
     search.addEventListener('input', function () {
       var v = this.value;
       clear.hidden = !v;
-      // каталог (до 115 карточек) перестраиваем, когда набор замер, а не на каждую букву
       clearTimeout(searchT);
-      searchT = setTimeout(function () { self.query = v; self.buildCarousel(); }, 150);
+      searchT = setTimeout(function () {
+        self.query = v;
+        self.gridShown = 24;
+        self.buildCarousel();
+      }, 120);
     });
     clear.addEventListener('click', function () {
       clearTimeout(searchT);
       search.value = ''; self.query = ''; clear.hidden = true;
+      self.gridShown = 24;
       self.buildCarousel();
       search.focus();
+    });
+    resetBtn.addEventListener('click', function () {
+      clearTimeout(searchT);
+      search.value = '';
+      clear.hidden = true;
+      self.query = '';
+      self.letter = '';
+      self.gridShown = 24;
+      self.buildCarousel();
     });
     wrap.querySelector('.artc-filter__more').addEventListener('click', function () {
       self.searchIn(+this.getAttribute('data-sec'));
@@ -538,36 +626,35 @@
       var b = e.target.closest('[data-letter]');
       if (!b) return;
       var L = b.getAttribute('data-letter');
-      self.letter = (self.letter === L) ? '' : L;    // повторное нажатие снимает
+      self.letter = (L === '' || self.letter === L) ? '' : L;
+      self.gridShown = 24;
       self.buildCarousel();
     });
 
-    // переключатель разделов («Арт-салон» / «Галереи»)
+    // переключатель разделов («Все разделы» / «Арт-салон» / «Галереи»)
     var secBox = wrap.querySelector('.artc-sections');
     if (secBox) {
       secBox.addEventListener('click', function (e) {
         var b = e.target.closest('[data-section]');
-        if (b) self.switchSection(+b.getAttribute('data-section'));
+        if (!b) return;
+        var targetSec = +b.getAttribute('data-section');
+        if (targetSec === -1) {
+          self.gridSec = -1;
+          self.query = '';
+          self.letter = '';
+          if (search) { search.value = ''; clear.hidden = true; }
+          self.gridShown = 24;
+          self.syncSectionBtns();
+          self.buildCarousel();
+          return;
+        }
+        self.gridSec = targetSec;
+        self.switchSection(targetSec);
       });
     }
 
-    this.clearFixedHeader();
-    // шапка сайта может появиться позже каталога — перемерить после загрузки
-    window.addEventListener('load', function () { self.clearFixedHeader(); });
-    setTimeout(function () { self.clearFixedHeader(); }, 1500);
-
-    // resize на телефоне идёт сериями (адресная строка при прокрутке):
-    // раскладку пересчитываем не чаще раза в кадр, шапку сайта — только
-    // когда сменилась ширина
-    var resizeT = null, resizeRaf = 0, lastW = window.innerWidth;
+    var resizeT = null;
     window.addEventListener('resize', function () {
-      if (!resizeRaf) {
-        resizeRaf = requestAnimationFrame(function () {
-          resizeRaf = 0;
-          if (window.innerWidth !== lastW) { lastW = window.innerWidth; self.clearFixedHeader(); }
-          self.goTo(self.index, true);
-        });
-      }
       clearTimeout(resizeT);
       resizeT = setTimeout(function () { self.refreshHall(); }, 260);
     });
@@ -577,197 +664,238 @@
     });
 
     this.buildModals();
-    this.goTo(0, true);
     this.buildHall();
+    this.applyCatalogHash();
+    window.addEventListener('hashchange', function () { self.applyCatalogHash(); });
   };
 
-  /* Перестраиваем зал только если сменился breakpoint (изменились размеры
-     сцены в CSS). В полноэкранном режиме размеры те же, а пересоздание
-     разметки выбросило бы страницу из полного экрана. */
+  /* Прямые ссылки из таблицы участников (#artc-artist=<id>, #artc-stand=<id>, #artc-view=grid) */
+  Widget.prototype.applyCatalogHash = function () {
+    var h = decodeURIComponent(location.hash || '');
+    if (h === '#artc-catalog' || h === '#catalog') {
+      this.switchView('grid');
+      return;
+    }
+    var mArtist = h.match(/^#artc-artist=([^&/]+)/);
+    if (mArtist) {
+      var slug = mArtist[1];
+      for (var i = 0; i < this.artists.length; i++) {
+        if (String(this.artists[i].id) === slug) {
+          this.switchView('grid');
+          this.openArtist(i);
+          return;
+        }
+      }
+    }
+    var mStand = h.match(/^#artc-stand=([^&/]+)/);
+    if (mStand) {
+      var slug2 = mStand[1];
+      for (var j = 0; j < this.artists.length; j++) {
+        if (String(this.artists[j].id) === slug2) {
+          this.jumpTo3D(j);
+          return;
+        }
+      }
+    }
+  };
+
+  /* Переход из карточки каталога или модалки прямо к стенду автора в 3D-зале */
+  Widget.prototype.jumpTo3D = function (gi) {
+    if (this.lightbox && this.lightbox.classList.contains('is-open')) this.closeModal(this.lightbox);
+    if (this.artistModal && this.artistModal.classList.contains('is-open')) this.closeModal(this.artistModal);
+    var a = this.artists[gi];
+    if (!a) return;
+    if (a.secIndex != null && a.secIndex !== this.section) {
+      this.section = a.secIndex;
+    }
+    this.switchView('hall');
+    var hallBox = this.wrap && this.wrap.querySelector('.artc-view--hall');
+    if (hallBox) {
+      try { hallBox.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { hallBox.scrollIntoView(); }
+    }
+    if (this.gl) {
+      this.gl.goToArtist(gi);
+    } else if (this.useGL()) {
+      this.pendingGoArtist = gi;
+    } else {
+      this.curatorGo(gi);
+    }
+  };
+
   Widget.prototype.refreshHall = function () {
-    if (this.gl || this.glHost) return;         // WebGL-сцена следит за размером сама
+    if (this.gl || this.glHost) return;
     var h = this.hall;
     if (!h || !h.stage || !document.body.contains(h.stage)) return;
-    this.wallPlace(true);                        // расстояние камеры — по размеру сцены
+    this.wallPlace(true);
   };
 
-  /* Карточки карусели — по текущему разделу. data-artist хранит сквозной
-     номер художника: по нему открывается карточка, и он не зависит от
-     того, какой раздел показан сейчас. */
-  Widget.prototype.buildCarousel = function () {
+  /* Построение музейной сетки карточек (сохраняем имя метода buildCarousel для обратной совместимости) */
+  Widget.prototype.buildCarousel = function (appendOnly) {
     var self = this;
-    var track = this.wrap.querySelector('.artc-carousel__track');
-    var dots = this.wrap.querySelector('.artc-dots');
-    track.innerHTML = '';
-    dots.innerHTML = '';
+    var grid = this.wrap.querySelector('.artc-grid');
+    if (!grid) return;
 
-    /* Карточки выкладываются страницами-плитками: страница занимает всю
-       ширину, внутри — сетка. Так все карточки одного размера, а листание
-       идёт разворотами, а не по одной. */
     var picked = this.picked();
-    var per = this.perView();
-    var pages = Math.ceil(picked.length / per) || 1;
-    var page = null;
-    picked.forEach(function (gi, i) {
-      if (i % per === 0) {
-        page = el('div', 'artc-page');
-        track.appendChild(page);
-      }
+    var limit = Math.min(picked.length, this.gridShown || 24);
+    var startIdx = appendOnly ? grid.children.length : 0;
+    if (!appendOnly) grid.innerHTML = '';
+
+    var frag = document.createDocumentFragment();
+    for (var idx = startIdx; idx < limit; idx++) {
+      var gi = picked[idx];
       var a = self.artists[gi];
-      var card = el('div', 'artc-card');
+      var worksCount = (a.works && a.works.length) || 0;
+      var coverWork = worksCount ? a.works[0] : null;
+      var standTxt = standLabel(a.stand);
+      var secObj = self.sections[a.secIndex];
+      var subLine = [a.city || '', (self.gridSec === -1 && secObj) ? secObj.title : ''].filter(Boolean).join(' · ');
+      var eager = idx < 8;
+
+      var card = el('article', 'artc-card');
+      card.setAttribute('role', 'listitem');
       card.innerHTML =
-        '<button type="button" class="artc-card__inner" data-artist="' + gi + '">' +
-          // все ленивые: на старте каталог скрыт (видна стена зала), и без
-          // этого его обложки качались бы вместе с первыми картинами зала
-          '<span class="artc-card__cover">' + pictureHTML(self.url(a.works[0].thumb), 'Работа: ' + (a.works[0].title || a.name), true) + '</span>' +
-          '<span class="artc-card__meta">' +
-            '<span class="artc-card__ava">' + pictureHTML(self.url(a.avatar), a.name, true) + '</span>' +
-            '<span class="artc-card__text"><span class="artc-card__name">' + esc(a.name) + '</span>' +
-            '<span class="artc-card__city">' + esc(a.city) + '</span></span>' +
+        '<button type="button" class="artc-card__main" data-artist="' + gi + '">' +
+          '<span class="artc-card__cover">' +
+            (coverWork ? pictureHTML(self.url(coverWork.medium || coverWork.thumb), 'Работа: ' + (coverWork.title || a.name), !eager) : '') +
+            '<span class="artc-card__badges">' +
+              (standTxt ? '<span class="artc-badge artc-badge--stand">' + esc(standTxt) + '</span>' : '<span></span>') +
+              (worksCount ? '<span class="artc-badge artc-badge--count">' + worksCount + ' ' + plural(worksCount, 'работа', 'работы', 'работ') + '</span>' : '') +
+            '</span>' +
           '</span>' +
-        '</button>';
-      page.appendChild(card);
-    });
-    // последняя страница может быть неполной — добиваем пустыми местами,
-    // иначе одинокая карточка растягивается на всю ширину
-    if (page && picked.length % per) {
-      for (var k = picked.length % per; k < per; k++) page.appendChild(el('div', 'artc-card is-empty'));
+          '<span class="artc-card__meta">' +
+            '<span class="artc-card__ava">' + avatarHTML(self.url(a.avatar), a.name, !eager) + '</span>' +
+            '<span class="artc-card__text">' +
+              '<span class="artc-card__name">' + esc(a.name) + '</span>' +
+              (subLine ? '<span class="artc-card__city">' + esc(subLine) + '</span>' : '') +
+            '</span>' +
+          '</span>' +
+        '</button>' +
+        '<div class="artc-card__foot">' +
+          '<button type="button" class="artc-card__open" data-artist="' + gi + '">Смотреть работы</button>' +
+          '<button type="button" class="artc-card__3d" data-goto3d="' + gi + '" title="Перейти к стенду автора в 3D-зале">В 3D-зал →</button>' +
+        '</div>';
+      frag.appendChild(card);
     }
-    // точки — по числу страниц
-    if (pages > 1 && pages <= 24) {
-      for (var pi = 0; pi < pages; pi++) {
-        (function (pn) {
-          var dot = el('button', 'artc-dot');
-          dot.type = 'button';
-          dot.setAttribute('aria-label', 'Страница ' + (pn + 1));
-          dot.addEventListener('click', function () { self.goTo(pn); });
-          dots.appendChild(dot);
-        })(pi);
+    grid.appendChild(frag);
+
+    var moreWrap = this.wrap.querySelector('.artc-more-wrap');
+    var moreBtn = this.wrap.querySelector('.artc-loadmore');
+    var remaining = picked.length - limit;
+    if (moreWrap && moreBtn) {
+      moreWrap.hidden = remaining <= 0;
+      if (remaining > 0) {
+        moreBtn.textContent = 'Показать ещё ' + Math.min(24, remaining) + ' (осталось ' + remaining + ')';
       }
     }
 
-    this.buildAbc();
-    var total = (this.sections[this.section] || { list: [] }).list.length;
+    if (!appendOnly) this.buildAbc();
+    var pool = this.activeList();
+    var total = pool.length;
     var count = this.wrap.querySelector('.artc-filter__count');
-    var filtered = this.query || this.letter;
-    count.textContent = filtered ? (picked.length + ' из ' + total) : (total + ' всего');
+    var resetBtn = this.wrap.querySelector('.artc-filter__reset');
+    var filtered = !!(this.query || this.letter);
+    var worksSum = this.totalWorksCount(picked);
+    count.textContent = filtered
+      ? ('Найдено: ' + picked.length + ' из ' + total + ' (' + worksSum + ' ' + plural(worksSum, 'работа', 'работы', 'работ') + ')')
+      : (total + ' ' + plural(total, 'участник', 'участника', 'участников') + ' · ' + worksSum + ' ' + plural(worksSum, 'работа', 'работы', 'работ'));
+    if (resetBtn) resetBtn.hidden = !filtered;
+
     var more = this.wrap.querySelector('.artc-filter__more');
     var other = this.otherMatches(this.query);
     if (more) {
       more.hidden = !other;
       if (other) {
-        more.textContent = (picked.length ? 'ещё ' + other.n : other.n) + ' — в разделе «' + other.title + '» →';
+        more.textContent = (picked.length ? 'Ещё ' + other.n : 'Найдено ' + other.n) + ' в разделе «' + other.title + '» →';
         more.setAttribute('data-sec', other.sec);
       }
     }
     this.wrap.querySelector('.artc-empty').hidden = !!picked.length;
-    this.wrap.querySelector('.artc-carousel').hidden = !picked.length;
-    this.index = 0;
-    if (picked.length) this.goTo(0, true);
+    grid.hidden = !picked.length;
   };
 
-  /* Указатель по первой букве фамилии */
+  /* Указатель по первой букве фамилии с кнопкой «Все» */
   Widget.prototype.buildAbc = function () {
-    // именно в каталоге: такой же указатель есть и в панели поиска зала
     var box = this.wrap.querySelector('.artc-filter .artc-abc');
+    if (!box) return;
     var self = this;
-    var html = '';
-    this.letters().forEach(function (L) {
+    var letters = this.letters();
+    var html = '<button type="button" data-letter=""' +
+      (!self.letter ? ' class="is-active" aria-pressed="true"' : ' aria-pressed="false"') +
+      '>Все</button>';
+    letters.forEach(function (L) {
       html += '<button type="button" data-letter="' + L + '"' +
         (self.letter === L ? ' class="is-active" aria-pressed="true"' : ' aria-pressed="false"') +
         '>' + (L === '#' ? '…' : L) + '</button>';
     });
     box.innerHTML = html;
-    box.hidden = this.letters().length < 2;
+    box.hidden = letters.length < 2;
+  };
+
+  Widget.prototype.updateGLWhereImmediate = function (secIdx) {
+    if (!this.gl || !this.gl.stage || !this.sections[secIdx]) return;
+    var wb = this.gl.stage.querySelector('.artg-where b');
+    var ws = this.gl.stage.querySelector('.artg-where span');
+    if (wb) wb.textContent = this.sections[secIdx].title + ' · переход в зал 1';
+    if (ws) { ws.textContent = ''; ws.classList.remove('is-link'); }
   };
 
   Widget.prototype.switchSection = function (i, quiet) {
-    // В WebGL-галерее все разделы — залы одного здания: вкладка ведёт зрителя
-    // в нужный зал, а не пересобирает сцену
-    if (this.gl && i === this.section && this.sections[i]) {
-      if (!quiet) this.gl.goToRoom(i);
+    if (!this.sections[i]) return;
+    if (this.viewMode === 'grid') {
+      this.gridSec = i;
+    }
+    if (this.gl && i === this.section) {
+      this.syncSectionBtns();
+      if (!quiet) {
+        this.updateGLWhereImmediate(i);
+        this.gl.goToRoom(i);
+      }
       return;
     }
-    if (i === this.section || !this.sections[i]) return;
+    var changed = (i !== this.section);
     this.section = i;
-    var btns = this.wrap.querySelectorAll('[data-section]');
-    for (var b = 0; b < btns.length; b++) {
-      var on = +btns[b].getAttribute('data-section') === i;
-      btns[b].classList.toggle('is-active', on);
-      btns[b].setAttribute('aria-selected', on);
-    }
+    this.syncSectionBtns();
     this.index = 0;
     this.query = '';
     this.letter = '';
+    this.gridShown = 24;
     var input = this.wrap.querySelector('.artc-search__input');
     if (input) { input.value = ''; this.wrap.querySelector('.artc-search__clear').hidden = true; }
     this.buildCarousel();
+    if (!changed) return;
     if (this.gl || this.glHost) {
-      if (this.gl && !quiet && !this.glQuiet) this.gl.goToRoom(i);
+      if (this.gl && !quiet && !this.glQuiet) {
+        this.updateGLWhereImmediate(i);
+        this.gl.goToRoom(i);
+      }
       return;
     }
-    this.buildHall();          // коридор всегда показывает один раздел
+    this.buildHall();
   };
 
   Widget.prototype.switchView = function (view) {
     var wrap = this.wrap;
+    this.viewMode = (view === 'hall') ? 'hall' : 'grid';
     var btns = wrap.querySelectorAll('.artc-views__btn');
     for (var i = 0; i < btns.length; i++) {
-      var on = btns[i].getAttribute('data-view') === view;
+      var on = btns[i].getAttribute('data-view') === this.viewMode;
       btns[i].classList.toggle('is-active', on);
       btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
     }
-    wrap.querySelector('.artc-view--hall').classList.toggle('is-active', view === 'hall');
-    wrap.querySelector('.artc-view--grid').classList.toggle('is-active', view !== 'hall');
-    if (view === 'hall') this.refreshHall();
-    else this.goTo(this.index, true);
+    wrap.querySelector('.artc-view--hall').classList.toggle('is-active', this.viewMode === 'hall');
+    wrap.querySelector('.artc-view--grid').classList.toggle('is-active', this.viewMode !== 'hall');
+    this.syncSectionBtns();
+    if (this.viewMode === 'hall') {
+      this.refreshHall();
+    } else {
+      this.buildCarousel();
+    }
     if (this.live) this.liveWhere();
   };
 
-  /* ---------------- карусель ---------------- */
-
-  Widget.prototype.perView = function () {
-    var v = getComputedStyle(this.wrap).getPropertyValue('--artc-per-view');
-    return Math.max(1, parseInt(v, 10) || 1);
-  };
-
-  // i — номер страницы-плитки, а не отдельной карточки
-  Widget.prototype.goTo = function (i, instant) {
-    var n = Math.ceil(this.picked().length / this.perView());
-    if (!n) return;
-    this.index = ((i % n) + n) % n; // зацикливание
-    var track = this.wrap.querySelector('.artc-carousel__track');
-    if (instant) track.style.transition = 'none';
-    track.style.transform = 'translateX(' + (-this.index * 100) + '%)';
-    if (instant) { void track.offsetWidth; track.style.transition = ''; }
-
-    var dots = this.wrap.querySelectorAll('.artc-dot');
-    for (var d = 0; d < dots.length; d++) {
-      dots[d].classList.toggle('is-active', d === this.index);
-      if (d === this.index) dots[d].setAttribute('aria-current', 'true'); else dots[d].removeAttribute('aria-current');
-    }
-    // карточки соседних страниц не в фокусе: Tab по ним прокручивал
-    // карусель мимо точек, и она показывала не ту страницу
-    var pages = track.children;
-    for (var p = 0; p < pages.length; p++) {
-      if (p === this.index) pages[p].removeAttribute('inert');
-      else pages[p].setAttribute('inert', '');
-    }
-  };
-
-  Widget.prototype.bindSwipe = function (zone) {
-    var self = this, x0 = null, y0 = null;
-    zone.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; });
-    zone.addEventListener('pointerup', function (e) {
-      if (x0 === null) return;
-      var dx = e.clientX - x0, dy = e.clientY - y0;
-      x0 = y0 = null;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        self.goTo(self.index + (dx < 0 ? 1 : -1));
-      }
-    });
-    zone.addEventListener('pointercancel', function () { x0 = y0 = null; });
-  };
+  Widget.prototype.goTo = function () {};
+  Widget.prototype.perView = function () { return 8; };
+  Widget.prototype.bindSwipe = function () {};
 
   /* ==================== виртуальный зал ==================== */
 
@@ -841,9 +969,8 @@
     if (this.glBroken) return false;
     if (m === 'css') return false;
     if (m !== 'webgl' && navigator.deviceMemory && navigator.deviceMemory < 2) return false;
-    // вариант для сервера без CORS (данные из artists.js): картинки с чужого
-    // домена браузер в WebGL не отдаст — сразу CSS-зал
-    if (m !== 'webgl' && window.ARTCATALOG_DATA && /^(https?:)?\/\//.test(this.base) &&
+    // вариант для сервера явно без CORS (атрибут data-nocors="1")
+    if (m !== 'webgl' && this.root.getAttribute('data-nocors') === '1' && /^(https?:)?\/\//.test(this.base) &&
         this.base.indexOf(location.origin) !== 0) return false;
     if (window.ArtGallery) return window.ArtGallery.supported();
     if (Widget.webgl2 != null) return Widget.webgl2;
@@ -1000,13 +1127,17 @@
   /* Сцена готова: загрузчик плавно уходит */
   Widget.prototype.glReady = function () {
     var L = this.glLoad;
-    if (!L) return;
-    this.glProgress(1);
-    L.classList.add('is-done');
-    this.glLoad = null;
-    setTimeout(function () { if (L.parentNode) L.parentNode.removeChild(L); }, 600);
-    var stage = this.glRoot && this.glRoot.querySelector('.artg-stage');
-    if (stage && this.wrap.contains(document.activeElement) === false) { /* фокус не отнимаем у страницы */ }
+    if (L) {
+      this.glProgress(1);
+      L.classList.add('is-done');
+      this.glLoad = null;
+      setTimeout(function () { if (L.parentNode) L.parentNode.removeChild(L); }, 600);
+    }
+    if (this.pendingGoArtist != null && this.gl) {
+      var targetGi = this.pendingGoArtist;
+      this.pendingGoArtist = null;
+      this.gl.goToArtist(targetGi);
+    }
   };
 
   /* gallery.js грузится запросом, чтобы видеть ход загрузки; если сервер
@@ -1018,34 +1149,62 @@
     if (onProgress) (this.glProg = this.glProg || []).push(onProgress);
     if (this.glScript) return;
     this.glScript = true;
-    var url = this.base + 'gallery.js' + (VERSION !== 'local' ? '?v=' + VERSION : '');
+    var customUrl = this.root.getAttribute('data-gallery-js') || '';
+    var fallbackUrl = this.base + 'gallery.js' + (VERSION !== 'local' ? '?v=' + VERSION : '');
+    var urls = customUrl ? [customUrl, fallbackUrl] : [fallbackUrl];
     var done = function (ok) { var w = self.glWait; self.glWait = []; self.glProg = []; w.forEach(function (f) { if (f) f(ok); }); };
-    var viaTag = function () {
-      var sc = document.createElement('script');
-      sc.src = url;
-      sc.async = true;
-      sc.onload = function () { done(!!window.ArtGallery); };
-      sc.onerror = function () { done(false); };
-      document.head.appendChild(sc);
+    var tryLoad = function (idx) {
+      if (idx >= urls.length) { done(false); return; }
+      var u = urls[idx];
+      var hasNext = (idx + 1 < urls.length);
+      var viaTag = function () {
+        var sc = document.createElement('script');
+        sc.src = u;
+        sc.async = true;
+        var timer = hasNext ? setTimeout(function () {
+          sc.onload = sc.onerror = null;
+          if (!window.ArtGallery) tryLoad(idx + 1);
+        }, 5500) : null;
+        sc.onload = function () {
+          if (timer) clearTimeout(timer);
+          if (window.ArtGallery) done(true);
+          else tryLoad(idx + 1);
+        };
+        sc.onerror = function () {
+          if (timer) clearTimeout(timer);
+          tryLoad(idx + 1);
+        };
+        document.head.appendChild(sc);
+      };
+      var x;
+      try { x = new XMLHttpRequest(); x.open('GET', u, true); } catch (e) { viaTag(); return; }
+      if (hasNext) x.timeout = 5500;
+      x.onprogress = function (e) {
+        var total = e.lengthComputable && e.total ? e.total : 300000;
+        var f = Math.min(0.97, e.loaded / total);
+        (self.glProg || []).forEach(function (g) { g(f); });
+      };
+      x.onload = function () {
+        if (x.status !== 200 || !x.responseText) {
+          if (hasNext) tryLoad(idx + 1);
+          else viaTag();
+          return;
+        }
+        (self.glProg || []).forEach(function (g) { g(1); });
+        var sc = document.createElement('script');
+        sc.text = x.responseText + '\n//# sourceURL=' + u;
+        document.head.appendChild(sc);
+        if (window.ArtGallery) done(true);
+        else tryLoad(idx + 1);
+      };
+      x.ontimeout = function () { tryLoad(idx + 1); };
+      x.onerror = function () {
+        if (hasNext) tryLoad(idx + 1);
+        else viaTag();
+      };
+      x.send();
     };
-    var x;
-    try { x = new XMLHttpRequest(); x.open('GET', url, true); } catch (e) { viaTag(); return; }
-    x.onprogress = function (e) {
-      // сжатый gallery.js — около 300 КБ; если размер не сообщили, считаем от него
-      var total = e.lengthComputable && e.total ? e.total : 300000;
-      var f = Math.min(0.97, e.loaded / total);
-      (self.glProg || []).forEach(function (g) { g(f); });
-    };
-    x.onload = function () {
-      if (x.status !== 200 || !x.responseText) { viaTag(); return; }
-      (self.glProg || []).forEach(function (g) { g(1); });
-      var sc = document.createElement('script');
-      sc.text = x.responseText + '\n//# sourceURL=' + url;
-      document.head.appendChild(sc);
-      done(!!window.ArtGallery);
-    };
-    x.onerror = viaTag;
-    x.send();
+    tryLoad(0);
   };
 
   Widget.prototype.startGL = function () {
@@ -1079,6 +1238,10 @@
       onReady: function () { self.glReady(); },
       simple: function () { self.setHallMode('css'); },
       curator: function (host) { self.openCurator(host); },
+      closeOverlays: function () {
+        self.closeCurator();
+        if (self.live) self.livePanel(false);
+      },
       onMove: function (sec, room, x, z, yaw) { if (self.live) self.liveMove(sec, room, x, z, yaw); },
       live: !!this.liveUrl,
       force3d: !!this.force3d,
@@ -1087,6 +1250,13 @@
     });
     // null: WebGL нет — или уже откатились в простой зал из-за медленной графики (glSlow)
     if (!this.gl) { if (!this.glSlow) this.glFallback('webgl'); return; }
+    if (this.gl.stage) {
+      var mBtn = this.gl.stage.querySelector('[data-a="menu"]');
+      if (mBtn) mBtn.addEventListener('click', function () {
+        self.closeCurator();
+        if (self.live) self.livePanel(false);
+      });
+    }
     if (this.live && this.gl.stage) { this.liveMount(this.gl.stage); this.livePeersSync(); this.liveWhere(true); }
     if (/^#artc-(work|room)=/.test(location.hash)) {
       var stage = root.querySelector('.artg-stage');
@@ -2646,9 +2816,28 @@
     });
   };
 
+  /* Закрыть меню и панели 3D-зала при открытии окна куратора или онлайн-режима */
+  Widget.prototype.closeGLMenus = function (host) {
+    if (!host || !host.querySelector) return;
+    var menu = host.querySelector('.artg-menu');
+    if (menu && !menu.hidden) {
+      menu.hidden = true;
+      host.classList.remove('is-menu');
+      var mb = host.querySelector('[data-a="menu"]');
+      if (mb) mb.setAttribute('aria-expanded', 'false');
+    }
+    ['.artg-panel', '.artg-map', '.artg-qpanel'].forEach(function (sel) {
+      var p = host.querySelector(sel);
+      if (p) p.hidden = true;
+    });
+    host.classList.remove('has-panel');
+  };
+
   /* Открыть окно внутри host (сцена зала — так оно видно и во весь экран) */
   Widget.prototype.openCurator = function (host) {
     if (!host) return;
+    this.closeGLMenus(host);
+    if (this.live) this.livePanel(false);
     var p = this.curPanel || (this.curPanel = this.buildCurator());
     if (p.hidden) this.curOpener = document.activeElement;
     if (p.parentNode !== host) host.appendChild(p);
@@ -2778,10 +2967,19 @@
 
   Widget.prototype.liveConnect = function () {
     var L = this.live, self = this;
-    if (!L || L.ws) return;
+    if (!L || L.ws || L.unavailable) return;
     var ws;
-    try { ws = new WebSocket(this.liveWsUrl()); } catch (e) { return; }
+    try { ws = new WebSocket(this.liveWsUrl()); } catch (e) { L.unavailable = true; this.liveShow(); return; }
     L.ws = ws;
+    clearTimeout(L.failT);
+    if (!L.everUp) {
+      L.failT = setTimeout(function () {
+        if (!L.everUp && !L.up) {
+          L.unavailable = true;
+          self.liveDisconnect();
+        }
+      }, 4500);
+    }
     ws.onopen = function () {
       L.retry = 0;
       ws.send(JSON.stringify({ t: 'hello', token: L.token, name: L.name, avatar: { sex: L.sex, outfit: L.outfit }, consent: !!L.consent, full: false }));
@@ -2789,16 +2987,25 @@
     ws.onmessage = function (e) {
       var d;
       try { d = JSON.parse(e.data); } catch (x) { return; }
+      if (d && d.t === 'welcome') {
+        L.everUp = true;
+        L.unavailable = false;
+        clearTimeout(L.failT);
+      }
       self.liveOn(d);
     };
     ws.onclose = function () {
       if (L.ws !== ws) return;
       L.ws = null;
       L.up = false;
+      if (!L.everUp && L.retry >= 1) {
+        L.unavailable = true;
+        clearTimeout(L.failT);
+        self.liveShow();
+        return;
+      }
       self.liveShow();
-      if (L.want && !L.banned && !document.hidden) {
-        // переподключение с нарастающей паузой: 1, 2, 4, 8, 15 с — с разбросом ±50 %,
-        // чтобы после перезапуска службы посетители не стучались все в одну секунду
+      if (L.want && !L.banned && !L.unavailable && !document.hidden) {
         var wait = Math.min(15000, 1000 * Math.pow(2, L.retry++)) * (0.5 + Math.random());
         clearTimeout(L.retryT);
         L.retryT = setTimeout(function () { if (L.want && !L.ws) self.liveConnect(); }, wait);
@@ -3052,14 +3259,14 @@
 
   Widget.prototype.liveHead = function () {
     if (!this.live || !this.wrap) return;
-    var views = this.wrap.querySelector('.artc-views');
-    if (!views || this.wrap.querySelector('.artc-live-pill--head')) return;
+    var dock = this.wrap.querySelector('.artc-dock');
+    if (!dock || this.wrap.querySelector('.artc-live-pill--head')) return;
     var self = this;
     var b = el('button', 'artc-live-pill artc-live-pill--head');
     b.type = 'button';
     b.innerHTML = ICON_PEOPLE + '<span class="artc-live-pill__t"></span><i class="artc-live-pill__n" hidden></i>';
     b.addEventListener('click', function () { self.liveToggle(self.liveHostNow()); });
-    views.parentNode.insertBefore(b, views.nextSibling);
+    dock.appendChild(b);
   };
 
   /* Куда класть окно: в сцену зала, если зал на экране (так его видно и во весь
@@ -3095,6 +3302,7 @@
     var unread = L.up ? this.liveUnread() : 0;
     var pills = document.querySelectorAll('.artc-live-pill');
     for (var i = 0; i < pills.length; i++) {
+      pills[i].hidden = !!L.unavailable;
       pills[i].querySelector('.artc-live-pill__t').textContent = label;
       var n = pills[i].querySelector('.artc-live-pill__n');
       n.hidden = !unread;
@@ -3169,6 +3377,8 @@
       return;
     }
     var target = host || this.liveHostNow() || document.body;
+    this.closeGLMenus(target);
+    this.closeCurator();
     if (p.parentNode !== target) target.appendChild(p);
     p.classList.toggle('artc-live--page', target === document.body);
     if (target.classList) target.classList.add('has-live-open');
@@ -3829,24 +4039,34 @@
         '</button>';
     }).join('');
 
+    var standTxt = standLabel(a.stand);
     this.artistModal.innerHTML =
       '<div class="artc-modal__dialog">' +
         '<button type="button" class="artc-modal__close" aria-label="Закрыть">&#10005;</button>' +
         '<div class="artc-artist">' +
-          '<div class="artc-artist__head">' +
-            '<div class="artc-artist__ava">' + pictureHTML(this.url(a.avatar), a.name, false) + '</div>' +
-            '<div><h3 class="artc-artist__name" id="artc-artist-name">' + esc(a.name) + '</h3>' +
-            '<span class="artc-artist__city">' + esc(a.city) + '</span></div>' +
+          '<div class="artc-artist__top">' +
+            '<div class="artc-artist__head">' +
+              '<div class="artc-artist__ava">' + avatarHTML(this.url(a.avatar), a.name, false) + '</div>' +
+              '<div>' +
+                '<h3 class="artc-artist__name" id="artc-artist-name">' + esc(a.name) + '</h3>' +
+                '<div class="artc-artist__tags">' +
+                  (standTxt ? '<span class="artc-artist__stand">' + esc(standTxt) + '</span>' : '') +
+                  (a.city ? '<span class="artc-artist__city">' + esc(a.city) + '</span>' : '') +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="artc-artist__nav">' +
+              '<button type="button" class="artc-arrow" data-nav="-1" aria-label="Предыдущий художник" title="Предыдущий художник">' + ARROW_L + '</button>' +
+              '<button type="button" class="artc-arrow" data-nav="1" aria-label="Следующий художник" title="Следующий художник">' + ARROW_R + '</button>' +
+            '</div>' +
           '</div>' +
-          '<p class="artc-artist__bio is-clamped">' + esc(a.bio) + '</p>' +
-          '<button type="button" class="artc-more">Читать полностью</button>' +
+          (a.bio ? '<p class="artc-artist__bio is-clamped">' + esc(a.bio) + '</p><button type="button" class="artc-more">Читать полностью</button>' : '') +
           (linksHTML ? '<ul class="artc-links">' + linksHTML + '</ul>' : '') +
           '<div class="artc-works">' + worksHTML + '</div>' +
           '<div class="artc-artist__foot">' +
-            '<button type="button" class="artc-buy">Хочу купить картину</button>' +
-            '<div class="artc-artist__nav">' +
-              '<button type="button" class="artc-arrow" data-nav="-1" aria-label="Предыдущий художник">' + ARROW_L + '</button>' +
-              '<button type="button" class="artc-arrow" data-nav="1" aria-label="Следующий художник">' + ARROW_R + '</button>' +
+            '<div class="artc-artist__actions">' +
+              '<button type="button" class="artc-buy">Хочу купить картину</button>' +
+              '<button type="button" class="artc-goto-hall">' + ICON_HALL + '<span>Стенд в 3D-зале</span></button>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -3857,21 +4077,26 @@
 
     var bio = dlg.querySelector('.artc-artist__bio');
     var more = dlg.querySelector('.artc-more');
-    // кнопка «Читать полностью» нужна только если текст реально обрезан
-    requestAnimationFrame(function () {
-      if (bio.scrollHeight <= bio.clientHeight + 4) more.style.display = 'none';
-    });
-    more.addEventListener('click', function () {
-      var clamped = bio.classList.toggle('is-clamped');
-      more.textContent = clamped ? 'Читать полностью' : 'Свернуть';
-    });
+    if (bio && more) {
+      requestAnimationFrame(function () {
+        if (bio.scrollHeight <= bio.clientHeight + 4) more.style.display = 'none';
+      });
+      more.addEventListener('click', function () {
+        var clamped = bio.classList.toggle('is-clamped');
+        more.textContent = clamped ? 'Читать полностью' : 'Свернуть';
+      });
+    }
 
     dlg.querySelector('.artc-works').addEventListener('click', function (e) {
       var b = e.target.closest('[data-work]');
-      // лайтбокс поверх карточки: возвращаться он должен в карточку, а не в зал
       if (b) { self.lbFromHall = false; self.openWork(+b.getAttribute('data-work')); }
     });
     dlg.querySelector('.artc-buy').addEventListener('click', function () { self.openForm(a, null); });
+    var gotoHallBtn = dlg.querySelector('.artc-goto-hall');
+    if (gotoHallBtn) {
+      var curArtistGi = this.artistIdx;
+      gotoHallBtn.addEventListener('click', function () { self.jumpTo3D(curArtistGi); });
+    }
     dlg.querySelectorAll('[data-nav]').forEach(function (b) {
       b.addEventListener('click', function () { self.artistStep(+b.getAttribute('data-nav')); });
     });
@@ -3880,7 +4105,7 @@
     dlg.scrollTop = 0;
   };
 
-  /* ---------------- лайтбокс ---------------- */
+  /* ---------------- лайтбокс (мгновенный показ превью + плавная подгрузка 1600px) ---------------- */
 
   Widget.prototype.openWork = function (wi) {
     var a = this.artists[this.artistIdx];
@@ -3888,18 +4113,28 @@
     this.workIdx = ((wi % n) + n) % n;
     var w = a.works[this.workIdx];
     var self = this;
+    var standTxt = standLabel(a.stand);
     var caption = (w.title ? '«' + esc(w.title) + '» — ' : '') + esc(a.name) +
+      (standTxt ? ' (' + esc(standTxt) + ')' : '') +
       ' &middot; ' + (this.workIdx + 1) + ' / ' + n;
+
+    var previewSrc = this.url(w.medium || w.thumb || w.full).replace(/\.webp$/, '.jpg');
+    var previewWebp = this.url(w.medium || w.thumb || w.full);
+    var fullWebp = this.url(w.full);
+    var fullJpg = fullWebp.replace(/\.webp$/, '.jpg');
+    var altText = (w.title || 'Работа') + ' — ' + a.name;
 
     this.lightbox.innerHTML =
       '<div class="artc-lightbox__stage">' +
         '<button type="button" class="artc-arrow artc-arrow--prev" aria-label="Предыдущая работа">' + ARROW_L + '</button>' +
-        // крестик — у угла самой работы, а не в углу экрана
         '<div class="artc-lightbox__frame">' +
           '<picture>' +
-            '<source srcset="' + esc(this.url(w.full)) + '" type="image/webp">' +
-            '<img class="artc-lightbox__img" src="' + esc(this.url(w.full).replace(/\.webp$/, '.jpg')) + '" ' +
-              'alt="' + esc((w.title || 'Работа') + ' — ' + a.name) + '">' +
+            '<source srcset="' + esc(previewWebp) + '" type="image/webp">' +
+            '<img class="artc-lightbox__preview" src="' + esc(previewSrc) + '" alt="' + esc(altText) + '">' +
+          '</picture>' +
+          '<picture>' +
+            '<source srcset="' + esc(fullWebp) + '" type="image/webp">' +
+            '<img class="artc-lightbox__full" src="' + esc(fullJpg) + '" alt="' + esc(altText) + '">' +
           '</picture>' +
           '<button type="button" class="artc-modal__close" aria-label="Закрыть">&#10005;</button>' +
         '</div>' +
@@ -3915,12 +4150,23 @@
       '</div>';
 
     var lb = this.lightbox;
+    var fullImg = lb.querySelector('.artc-lightbox__full');
+    var prevImg = lb.querySelector('.artc-lightbox__preview');
+    var frame = lb.querySelector('.artc-lightbox__frame');
+    if (fullImg) {
+      var showFull = function () { fullImg.classList.add('is-loaded'); };
+      if (fullImg.complete && fullImg.naturalWidth > 0) showFull();
+      else fullImg.addEventListener('load', showFull);
+    }
+    if (prevImg && frame) {
+      prevImg.addEventListener('error', function () { frame.classList.add('is-hi-only'); });
+    }
+
     lb.querySelector('.artc-modal__close').addEventListener('click', function () { self.closeModal(lb); });
     lb.querySelector('.artc-arrow--prev').addEventListener('click', function () { self.openWork(self.workIdx - 1); });
     lb.querySelector('.artc-arrow--next').addEventListener('click', function () { self.openWork(self.workIdx + 1); });
     lb.querySelector('.artc-buy').addEventListener('click', function () { self.openForm(a, w); });
     var about = lb.querySelector('.artc-about');
-    // карточка открывается вместо работы; её крестик тоже ведёт в зал
     if (about) about.addEventListener('click', function () {
       self.openArtist(self.artistIdx);
       self.closeModal(lb);
@@ -4075,59 +4321,17 @@
     }
   };
 
-  /* Свой крестик на попапе Tilda. Крестик Tilda белый и стоит в углу
-     экрана поверх затемнения; на телефоне форма занимает весь экран, фон у
-     неё белый — и белый крестик на белом не виден: окно «не закрыть».
-     Наш — тёмный круг, всегда поверх; закрывает попап штатно (щелчок по
-     крестику Tilda), а если Tilda не отозвалась — Esc, затем вручную. */
+  /* Наблюдение за штатным закрытием попапа Tilda: не ломаем display: none,
+     а лишь очищаем #popup:… из адресной строки после закрытия окна */
   Widget.prototype.tildaClose = function (pop) {
-    var self = this;
-    if (!document.getElementById('artc-tpclose-css')) {
-      var st = document.createElement('style');
-      st.id = 'artc-tpclose-css';
-      st.textContent =
-        '.artc-tpclose{position:fixed;top:12px;top:max(12px,env(safe-area-inset-top));right:12px;z-index:2147483000;' +
-        'width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,247,228,.6);background:rgba(33,29,23,.9);' +
-        'color:#fff;font:22px/1 Arial,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;' +
-        'box-shadow:0 4px 14px rgba(0,0,0,.35);padding:0;-webkit-tap-highlight-color:transparent}' +
-        '.artc-tpclose:hover{background:#E0736A}' +
-        '.t-popup.artc-tp .t-popup__close{visibility:hidden}';
-      document.head.appendChild(st);
-    }
-    if (pop.querySelector('.artc-tpclose')) return;
-    pop.classList.add('artc-tp');
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'artc-tpclose';
-    b.setAttribute('aria-label', 'Закрыть');
-    b.innerHTML = '&#10005;';
-    pop.appendChild(b);
-    var open = function () { return pop.classList.contains('t-popup_show'); };
-    b.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      var own = pop.querySelector('.t-popup__close');
-      if (own) own.click();
-      setTimeout(function () {
-        if (!open()) return;
-        // Esc — для Tilda; наши окна (работа под попапом) его пропускают
-        self.tpEsc = true;
-        try { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27, which: 27, bubbles: true })); }
-        finally { self.tpEsc = false; }
-        setTimeout(function () {
-          if (!open()) return;
-          pop.classList.remove('t-popup_show');
-          pop.style.display = 'none';
-          var rec = pop.parentNode;
-          if (rec && rec.style) rec.style.display = '';
-          document.body.classList.remove('t-body_popupshowed');
-          document.documentElement.classList.remove('t-body_popupshowed');
-          if (location.hash.indexOf('#popup:') === 0 && history.replaceState) {
-            history.replaceState(null, '', location.pathname + location.search);
-          }
-        }, 300);
-      }, 300);
+    if (!pop || pop._artcWatched || !window.MutationObserver) return;
+    pop._artcWatched = true;
+    var mo = new MutationObserver(function () {
+      if (!pop.classList.contains('t-popup_show') && location.hash.indexOf('#popup:') === 0 && history.replaceState) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
     });
+    mo.observe(pop, { attributes: true, attributeFilter: ['class'] });
   };
 
   Widget.prototype.maskPhone = function (v) {
