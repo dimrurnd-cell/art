@@ -1237,17 +1237,25 @@
   .artc-artist__actions {
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px;
   }
   .artc-artist__actions .artc-buy {
-    padding: 12px 16px;
-    font-size: 14.5px;
+    padding: 11px 12px;
+    font-size: 13.5px;
     text-align: center;
   }
   .artc-artist__actions .artc-goto-hall {
-    padding: 12px 14px;
-    font-size: 13.5px;
+    padding: 11px 12px;
+    font-size: 13px;
+    gap: 5px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 374px) {
+  .artc-artist__actions {
+    grid-template-columns: 1fr;
   }
 
   .artc-lightbox__stage { padding: 50px 10px 18px; }
